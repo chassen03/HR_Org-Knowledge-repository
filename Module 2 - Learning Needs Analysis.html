@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Learning Needs Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Neo-brutalist styling for that stark, aggressive feel */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: #f4f4f0;
+            color: #111;
+            overflow-x: hidden;
+        }
+
+        /* Aggressive Buttons */
+        .btn-aggressive {
+            background-color: #2563eb;
+            color: white;
+            border: 4px solid #000;
+            box-shadow: 6px 6px 0px #000;
+            transition: all 0.05s ease-in-out;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px 20px;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-aggressive:active {
+            box-shadow: 0px 0px 0px #000;
+            transform: translate(6px, 6px);
+            background-color: #1d4ed8;
+        }
+
+        .btn-alt {
+            background-color: #ffde59;
+            color: #000;
+        }
+        
+        .btn-wrong {
+            background-color: #fff;
+            color: #000;
+        }
+        
+        .btn-wrong:hover {
+            background-color: #fca5a5;
+        }
+
+        /* Stark Divider Lines */
+        .stark-divider {
+            border: none;
+            border-top: 8px solid #000;
+            margin: 4rem 0;
+            opacity: 1;
+        }
+
+        /* Marquee Styles */
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: #000;
+            color: #fff;
+            padding: 12px 0;
+            border-bottom: 6px solid #2563eb;
+            white-space: nowrap;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-transform: uppercase;
+            animation: marquee 25s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Card styles */
+        .brutal-card {
+            background: #fff;
+            border: 4px solid #000;
+            box-shadow: 8px 8px 0px #000;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hidden-content {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+        }
+
+        .visible {
+            display: block;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .floating { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        
+        .spin-slow { animation: spin 25s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        .diagram-connector {
+            width: 4px;
+            height: 40px;
+            background-color: #000;
+            margin: 0 auto;
+        }
+        
+        .quiz-container {
+            background-color: #f8fafc;
+            border: 4px solid #000;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            position: relative;
+        }
+        .quiz-container::before {
+            content: 'KNOWLEDGE CHECK';
+            position: absolute;
+            top: -16px;
+            left: 16px;
+            background: #000;
+            color: #fff;
+            font-weight: bold;
+            padding: 4px 12px;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-300 selection:text-black">
+
+    <!-- Marquee Header -->
+    <div class="marquee-container">
+        <div class="marquee-text">
+            MODULE 2: LEARNING NEEDS ANALYSIS // STOP GUESSING, START DIAGNOSING // THE END OF "ORDER-TAKER" L&D // MODULE 2: LNA //
+        </div>
+    </div>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 relative">
+        
+        <!-- Background moving shape -->
+        <svg class="absolute top-20 -left-20 w-72 h-72 text-blue-200 opacity-40 spin-slow -z-10" viewBox="0 0 100 100" fill="currentColor">
+            <polygon points="50,0 100,25 100,75 50,100 0,75 0,25" />
+        </svg>
+
+        <header class="mb-16 reveal">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 tracking-tight uppercase leading-none relative z-10">
+                The Autopsy <br><span class="text-white bg-black px-2 border-4 border-black shadow-[6px_6px_0px_#e8a830] inline-block mt-2 transform -rotate-1">Room.</span>
+            </h1>
+            <p class="text-xl md:text-2xl font-semibold bg-blue-600 text-white inline-block p-2 border-2 border-black mt-4 shadow-[4px_4px_0px_#000]">Learning Objectives: Assess the Business & Identify the Gap</p>
+            
+            <div class="mt-8 text-xl text-gray-800 leading-relaxed font-medium">
+                <p class="mb-4">In Module 1, we established a brutal truth: <strong class="bg-yellow-300 px-1">Training only fixes one type of problem.</strong> You are no longer an order-taker; you are a Performance Consultant.</p>
+                <p>But how do you actually <em>do</em> that? How do you sit in a room with a screaming VP of Sales and scientifically prove that their reps don't need a "communication course," but rather a better CRM workflow?</p>
+                <p class="mt-4 border-l-4 border-black pl-4 italic">Welcome to the Learning Needs Analysis (LNA). This is your forensic toolkit. Let's stop prescribing painkillers without taking an X-ray first.</p>
+            </div>
+        </header>
+
+        <hr class="stark-divider reveal">
+
+        <!-- SECTION 1: What is LNA & Why it Matters -->
+        <section class="reveal relative">
+            <h2 class="text-4xl font-bold mb-6 uppercase flex items-center gap-4">
+                <span class="bg-yellow-400 text-black px-3 py-1 text-2xl border-2 border-black">01</span> What is LNA & The Ghost of Thomas Gilbert
+            </h2>
+            
+            <div class="brutal-card bg-white">
+                <h3 class="text-2xl font-bold mb-3 border-b-2 border-black pb-2">The Story: The Million-Dollar Treadmill</h3>
+                <p class="text-lg mb-4">
+                    A massive hospital noticed their nurses were taking 30% longer to log patient charts. The administrators demanded an exhaustive, $500,000 e-learning course on "Time Management and Charting Software." 
+                </p>
+                <p class="text-lg mb-4">
+                    A smart ID decided to run an LNA first. They didn't send a survey; they walked onto the ward. They noticed something instantly: The computers were bolted to the walls in the hallway. Nurses had to walk 50 feet out of a patient's room, type a note, and walk back. 
+                </p>
+                <p class="text-lg mb-6 font-bold text-red-600 bg-red-50 p-3 border-l-4 border-red-600">
+                    Training couldn't fix cardio. The solution wasn't a $500k course; it was putting iPads in the rooms. 
+                </p>
+
+                <h3 class="text-2xl font-bold mb-3 mt-8 border-b-2 border-black pb-2">The Science: Gilbert's Behavior Engineering Model (1978)</h3>
+                <p class="text-lg mb-4">
+                    Thomas Gilbert, the godfather of performance technology, proved something terrifying for the L&D industry: <strong>75% of all performance failures are Environmental (Information, Tools, Incentives), not Individual (Knowledge, Capacity, Motivation).</strong>
+                </p>
+                <p class="text-lg mb-4">
+                    LNA is the systematic process of finding out if you are dealing with the 25% (a training problem) or the 75% (an environment problem). It is the shield that protects your L&D budget from being wasted on useless modules.
+                </p>
+
+                <!-- QUIZ BLOCK 1 -->
+                <div class="quiz-container">
+                    <h4 class="font-bold text-xl mb-4 text-blue-700">Audit 1: Defending the Budget</h4>
+                    
+                    <!-- Q1 -->
+                    <div class="mb-6 pb-6 border-b-2 border-gray-300">
+                        <p class="font-bold mb-3">1. The VP of Customer Success emails you: "Our CS scores dropped to 3.2. I need a 45-minute empathy training module for the whole department by next week." What is your first move?</p>
+                        <div class="flex flex-col gap-2">
+                            <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q1', 1, false, 'If you do this, you are acting as an order-taker. You will build a course that likely won\'t fix the underlying issue.')">A. Map out the Gagne 9 Events for an Empathy course.</button>
+                            <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q1', 1, false, 'Surveys are flawed. People will self-diagnose incorrectly. You need objective data first.')">B. Send a survey to the reps asking what they don't understand about empathy.</button>
+                            <button class="btn-aggressive btn-alt text-left text-sm" onclick="answerQuiz('q1', 1, true, 'Exactly. You stop the line. You ask *why* the scores dropped before you decide *what* to build. That is LNA in action.')">C. Request 30 minutes with the VP to look at the raw call data and identify exactly where the friction is happening.</button>
+                        </div>
+                        <div id="feedback-q1-1" class="hidden transition-all text-base mt-2"></div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div>
+                        <p class="font-bold mb-3">2. According to Thomas Gilbert's research, if you blindly build training without an LNA, what are the odds that your training is actually addressing the root cause of the performance failure?</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button class="btn-aggressive btn-wrong text-sm" onclick="answerQuiz('q1', 2, false, 'Too high. Remember, most problems aren\'t knowledge problems.')">50%</button>
+                            <button class="btn-aggressive btn-alt text-sm" onclick="answerQuiz('q1', 2, true, 'Spot on. 75% of performance issues are environmental (tools, bad UI, broken incentives). Training only fixes the 25% that are actual knowledge gaps.')">25%</button>
+                            <button class="btn-aggressive btn-wrong text-sm" onclick="answerQuiz('q1', 2, false, 'If it were 90%, we wouldn\'t need LNA!')">90%</button>
+                        </div>
+                        <div id="feedback-q1-2" class="hidden transition-all text-base mt-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="diagram-connector reveal"></div>
+
+        <!-- SECTION 2: LNA Strategy -->
+        <section class="reveal relative">
+            <svg class="absolute -right-16 top-10 w-24 h-24 text-yellow-300 floating -z-10" viewBox="0 0 100 100" fill="currentColor">
+                <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
+            </svg>
+            <h2 class="text-4xl font-bold mb-6 uppercase flex items-center gap-4">
+                <span class="bg-blue-600 text-white px-3 py-1 text-2xl border-2 border-black">02</span> The Strategy: The Diagnosis Funnel
+            </h2>
+            
+            <p class="text-lg mb-6 leading-relaxed">
+                You cannot start an LNA by asking, "What do these people need to learn?" That is starting at the end. You have to start at the top of the funnel and work your way down. If you break the chain, the training loses its ROI.
+            </p>
+
+            <div class="flex flex-col gap-0 border-4 border-black shadow-[8px_8px_0px_rgba(0,0,0,1)] bg-white mb-8">
+                <div class="p-4 border-b-4 border-black bg-gray-900 text-white flex items-center gap-4 hover:pl-6 transition-all">
+                    <div class="text-3xl font-bold text-yellow-400">1</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Business Needs (The "Why")</h4>
+                        <p class="text-sm text-gray-300">What is the organization trying to achieve? (e.g., "Reduce software churn by 15% in Q3.")</p>
+                    </div>
+                </div>
+                <div class="p-4 border-b-4 border-black bg-gray-700 text-white flex items-center gap-4 hover:pl-6 transition-all">
+                    <div class="text-3xl font-bold text-blue-400">2</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Performance Needs (The "What")</h4>
+                        <p class="text-sm text-gray-300">What must employees actually DO on the job to hit that business goal? (e.g., "Customer Success reps must successfully execute the 'Save Protocol' during cancellation calls.")</p>
+                    </div>
+                </div>
+                <div class="p-4 border-b-4 border-black bg-gray-100 text-black flex items-center gap-4 hover:pl-6 transition-all">
+                    <div class="text-3xl font-bold text-red-600">3</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Learning Needs (The "Gap")</h4>
+                        <p class="text-sm text-gray-700">What knowledge/skill are they missing that prevents them from doing it? (e.g., "Reps do not know the 3 steps of the Save Protocol.")</p>
+                    </div>
+                </div>
+                <div class="p-4 bg-white text-black flex items-center gap-4 hover:pl-6 transition-all">
+                    <div class="text-3xl font-bold text-green-600">4</div>
+                    <div>
+                        <h4 class="font-bold text-xl">Learner Needs (The "How")</h4>
+                        <p class="text-sm text-gray-700">What are the constraints of the humans learning this? (e.g., "They are remote, on the phones all day, and can only spare 10 minutes at a time.")</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUIZ BLOCK 2 -->
+            <div class="quiz-container">
+                <h4 class="font-bold text-xl mb-4 text-blue-700">Audit 2: Working the Funnel</h4>
+                
+                <!-- Q1 -->
+                <div class="mb-6 pb-6 border-b-2 border-gray-300">
+                    <p class="font-bold mb-3">1. You are interviewing a stakeholder. They say, "I need my team to understand the new compliance regulations regarding data masking." Where does this statement belong in the funnel?</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button class="btn-aggressive btn-wrong text-sm" onclick="answerQuiz('q2', 1, false, 'No. Business needs are metrics like revenue, risk, or retention. Understanding a regulation is not a business metric.')">Business Need</button>
+                        <button class="btn-aggressive btn-wrong text-sm" onclick="answerQuiz('q2', 1, false, 'No. Performance is an action on the job (e.g., correctly masking the data in the system).')">Performance Need</button>
+                        <button class="btn-aggressive btn-alt text-sm" onclick="answerQuiz('q2', 1, true, 'Correct! \'Understanding\' is a learning need (knowledge). Your job as a consultant is to ask: What happens to the business if they don\'t? (Business Need) and What do they physically have to do differently? (Performance Need).')">Learning Need</button>
+                        <button class="btn-aggressive btn-wrong text-sm" onclick="answerQuiz('q2', 1, false, 'No. Learner needs dictate format (e.g., mobile-friendly, short chunks).')">Learner Need</button>
+                    </div>
+                    <div id="feedback-q2-1" class="hidden transition-all text-base mt-2"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <p class="font-bold mb-3">2. If you successfully identify the Learning Need, but completely ignore the Learner Need (Step 4), what is the most likely outcome?</p>
+                    <div class="flex flex-col gap-2">
+                        <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q2', 2, false, 'The content itself might be highly relevant to the business goal, but something else fails.')">A. The content will be completely irrelevant to the business goal.</button>
+                        <button class="btn-aggressive btn-alt text-left text-sm" onclick="answerQuiz('q2', 2, true, 'Yes! You might build a brilliant 3-hour VILT session, but if the Learner Need is \'I only have 5 minutes between calls,\' no one will take it. ARCS (Attention/Relevance) will fail.')">B. The training will be inaccessible, ignored, or resented because it doesn't fit their actual workflow.</button>
+                        <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q2', 2, false, 'Actually, ignoring Learner Needs usually results in the exact opposite—boring, academic content.')">C. The training will be too entertaining and not serious enough.</button>
+                    </div>
+                    <div id="feedback-q2-2" class="hidden transition-all text-base mt-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="diagram-connector reveal"></div>
+
+        <!-- SECTION 3: Types of Learning Needs -->
+        <section class="reveal relative">
+            <h2 class="text-4xl font-bold mb-6 uppercase flex items-center gap-4">
+                <span class="bg-red-600 text-white px-3 py-1 text-2xl border-2 border-black">03</span> Types of Needs: KSA + Environment
+            </h2>
+            
+            <p class="text-lg mb-6 leading-relaxed">
+                When you reach the "Learning Needs" stage of the funnel, you have to categorize the gap perfectly. If you misdiagnose the gap, you build the wrong solution. We use the <strong>KSA-E framework</strong>.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="border-4 border-black p-5 bg-white hover:bg-blue-50 transition-colors">
+                    <h4 class="font-bold text-2xl text-blue-600 mb-2">K: Knowledge</h4>
+                    <p class="text-sm text-gray-700 italic mb-2">"I don't know what it is."</p>
+                    <p class="font-medium">They lack factual information. They don't know the new product specs. <br><strong class="text-black">Solution:</strong> E-learning, Job Aids, Infographics.</p>
+                </div>
+                <div class="border-4 border-black p-5 bg-white hover:bg-green-50 transition-colors">
+                    <h4 class="font-bold text-2xl text-green-600 mb-2">S: Skill</h4>
+                    <p class="text-sm text-gray-700 italic mb-2">"I know what it is, but I can't do it fluidly."</p>
+                    <p class="font-medium">They have the facts, but lack the physical/cognitive muscle memory (e.g., handling a real angry client). <br><strong class="text-black">Solution:</strong> Roleplay, Simulations, Coaching.</p>
+                </div>
+                <div class="border-4 border-black p-5 bg-white hover:bg-yellow-50 transition-colors">
+                    <h4 class="font-bold text-2xl text-yellow-600 mb-2">A: Attitude</h4>
+                    <p class="text-sm text-gray-700 italic mb-2">"I know how to do it, but I don't want to."</p>
+                    <p class="font-medium">A motivation or culture issue. They think the new process is stupid or they are afraid of failing. <br><strong class="text-black">Solution:</strong> Change Management, Leadership communication. (Standard e-learning rarely fixes this).</p>
+                </div>
+                <div class="border-4 border-black p-5 bg-gray-900 text-white">
+                    <h4 class="font-bold text-2xl text-red-400 mb-2">E: Environment</h4>
+                    <p class="text-sm text-gray-400 italic mb-2">"I want to do it, but something is blocking me."</p>
+                    <p class="font-medium">Broken tools, bad managers, misaligned KPIs. <br><strong class="text-yellow-300">Solution:</strong> NOT TRAINING. Fix the system.</p>
+                </div>
+            </div>
+
+            <!-- INTERACTIVE CASE FILES -->
+            <div class="bg-gray-100 border-4 border-black p-6 mb-8 shadow-[6px_6px_0px_rgba(0,0,0,1)]">
+                <h3 class="font-bold text-2xl mb-4 uppercase flex items-center gap-2">
+                    <span class="bg-black text-white px-2 py-1">⚗️</span> The Autopsy Table: Case Files
+                </h3>
+                <p class="mb-4 text-gray-800">A single business symptom can stem from <em>any</em> of the four roots. Click the case files below to see how a Performance Consultant breaks down the exact same symptom into entirely different KSA-E diagnoses.</p>
+                
+                <details class="mb-3 bg-white border-2 border-black p-4 cursor-pointer group hover:bg-gray-50 transition-colors">
+                    <summary class="font-bold text-lg outline-none flex justify-between">
+                        Case File 01: "Managers aren't giving feedback."
+                        <span class="text-black group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 text-sm md:text-base border-t-2 border-gray-200 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border-l-4 border-blue-600 pl-3">
+                            <strong class="text-blue-600">If it's Knowledge:</strong> They literally don't know the company's 4-step feedback framework. <em>(Fix: Teach the 4 steps.)</em>
+                        </div>
+                        <div class="border-l-4 border-green-600 pl-3">
+                            <strong class="text-green-600">If it's Skill:</strong> They memorized the 4 steps, but when an employee starts crying or yelling, the manager freezes and ruins the delivery. <em>(Fix: High-pressure roleplay.)</em>
+                        </div>
+                        <div class="border-l-4 border-yellow-500 pl-3">
+                            <strong class="text-yellow-600">If it's Attitude:</strong> They know how to do it perfectly, but they want to be the "cool boss" and avoid conflict at all costs. <em>(Fix: Mindset shift, tying feedback to promotion metrics.)</em>
+                        </div>
+                        <div class="border-l-4 border-red-600 pl-3">
+                            <strong class="text-red-600">If it's Environment:</strong> They want to give feedback, but they manage 45 people across 6 time zones and literally do not have 15 minutes to spare. <em>(Fix: Restructure org chart.)</em>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="mb-3 bg-white border-2 border-black p-4 cursor-pointer group hover:bg-gray-50 transition-colors">
+                    <summary class="font-bold text-lg outline-none flex justify-between">
+                        Case File 02: "Sales reps aren't pitching the new premium software."
+                        <span class="text-black group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-4 text-sm md:text-base border-t-2 border-gray-200 pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border-l-4 border-blue-600 pl-3">
+                            <strong class="text-blue-600">If it's Knowledge:</strong> They don't know what features are in the premium tier vs. the basic tier. <em>(Fix: Product spec sheet.)</em>
+                        </div>
+                        <div class="border-l-4 border-green-600 pl-3">
+                            <strong class="text-green-600">If it's Skill:</strong> They know the specs, but they stumble and sound robotic when trying to naturally pivot the conversation to the upsell. <em>(Fix: Conversation simulations.)</em>
+                        </div>
+                        <div class="border-l-4 border-yellow-500 pl-3">
+                            <strong class="text-yellow-600">If it's Attitude:</strong> They think the premium tier is a rip-off and feel guilty selling it to their favorite clients. <em>(Fix: Show them customer success stories of the premium tier.)</em>
+                        </div>
+                        <div class="border-l-4 border-red-600 pl-3">
+                            <strong class="text-red-600">If it's Environment:</strong> The quoting tool for the premium software crashes 50% of the time, making them look stupid in front of clients. <em>(Fix: Call IT.)</em>
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- QUIZ BLOCK 3 -->
+            <div class="quiz-container">
+                <h4 class="font-bold text-xl mb-4 text-blue-700">Audit 3: Diagnose the Gap</h4>
+                
+                <!-- Q1 -->
+                <div class="mb-4 pb-4 border-b border-gray-300">
+                    <p class="font-bold mb-2">1. A cashier knows exactly how to process a refund (they can recite the steps perfectly), but when a line of 10 people builds up, they panic and press the wrong buttons. What is the gap?</p>
+                    <div class="flex gap-2">
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 1, false, 'No. They can recite the steps, so the factual knowledge is there.')">Knowledge</button>
+                        <button class="btn-aggressive btn-alt text-sm px-2 py-1" onclick="answerQuiz('q3', 1, true, 'Correct! It\'s a Skill gap (specifically fluency under pressure). You don\'t need a flashcard course; you need high-pressure simulation practice.')">Skill</button>
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 1, false, 'No. They aren\'t refusing to do it, they are failing under pressure.')">Attitude</button>
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 1, false, 'No. The register works fine.')">Environment</button>
+                    </div>
+                    <div id="feedback-q3-1" class="hidden transition-all text-sm mt-2"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="mb-4 pb-4 border-b border-gray-300">
+                    <p class="font-bold mb-2">2. Sales reps are told to log calls in Salesforce immediately. They know how to do it quickly. However, they wait until Friday at 4 PM to log all of them because "it ruins their dialing momentum during the week." What is the gap?</p>
+                    <div class="flex gap-2">
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 2, false, 'Nope. They know how to do it.')">Knowledge</button>
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 2, false, 'Nope. They are capable of doing it.')">Skill</button>
+                        <button class="btn-aggressive btn-alt text-sm px-2 py-1" onclick="answerQuiz('q3', 2, true, 'Yes. Attitude/Motivation. They value dialing momentum over immediate data hygiene. Training won\'t fix this; management needs to enforce it or change the incentive structure.')">Attitude</button>
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 2, false, 'The system isn\'t blocking them, their own preference is.')">Environment</button>
+                    </div>
+                    <div id="feedback-q3-2" class="hidden transition-all text-sm mt-2"></div>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <p class="font-bold mb-2">3. The marketing team cannot pull the required Q3 reports because their software licenses expired and IT hasn't renewed them. What is the gap?</p>
+                    <div class="flex gap-2">
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 3, false, '')">Knowledge</button>
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 3, false, '')">Skill</button>
+                        <button class="btn-aggressive btn-wrong text-sm px-2 py-1" onclick="answerQuiz('q3', 3, false, '')">Attitude</button>
+                        <button class="btn-aggressive btn-alt text-sm px-2 py-1" onclick="answerQuiz('q3', 3, true, 'Obviously Environment. If you answered anything else, please go back to Module 1.')">Environment</button>
+                    </div>
+                    <div id="feedback-q3-3" class="hidden transition-all text-sm mt-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="diagram-connector reveal"></div>
+
+        <!-- SECTION 4: Tools & Techniques -->
+        <section class="reveal relative">
+            <h2 class="text-4xl font-bold mb-6 uppercase flex items-center gap-4">
+                <span class="bg-black text-white px-3 py-1 text-2xl border-2 border-black">04</span> Tools & Techniques (Why Surveys Lie)
+            </h2>
+            
+            <p class="text-lg mb-6 leading-relaxed">
+                You know what you are looking for. Now, how do you actually extract the truth from the organization? The biggest amateur mistake is defaulting to a multiple-choice survey. Here is the hierarchy of truth in LNA:
+            </p>
+
+            <div class="space-y-4 mb-8">
+                <div class="border-l-8 border-yellow-500 bg-white p-4 shadow-[4px_4px_0px_#000] relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] text-6xl opacity-10">🥇</div>
+                    <h4 class="font-bold text-xl text-yellow-600">1. Observation (The Gold Standard)</h4>
+                    <p class="mt-2"><strong>What it is:</strong> Sitting with the learner, shutting up, and watching them do the job. Look for sticky notes on monitors (workarounds), heavy sighs, and friction.</p>
+                    <p class="mt-1 text-sm font-bold bg-gray-100 p-2 inline-block">Why it wins: People lie. Behavior doesn't.</p>
+                </div>
+
+                <div class="border-l-8 border-gray-400 bg-white p-4 shadow-[4px_4px_0px_#000] relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] text-6xl opacity-10">🥈</div>
+                    <h4 class="font-bold text-xl text-gray-600">2. Interviews (The Silver Standard)</h4>
+                    <p class="mt-2"><strong>What it is:</strong> 1-on-1 conversations with Top Performers, Average Performers, and Managers. Ask open-ended questions like: "Walk me through what you do when the system crashes."</p>
+                    <p class="mt-1 text-sm font-bold bg-gray-100 p-2 inline-block">Why it's good: You can dig into the "Why" behind their actions.</p>
+                </div>
+
+                <div class="border-l-8 border-orange-700 bg-white p-4 shadow-[4px_4px_0px_#000] relative overflow-hidden">
+                    <div class="absolute right-[-10px] top-[-10px] text-6xl opacity-10">🥉</div>
+                    <h4 class="font-bold text-xl text-orange-800">3. Focus Groups & Surveys (The Bronze Standard)</h4>
+                    <p class="mt-2"><strong>What it is:</strong> Getting 10 people in a room or sending a Qualtrics link to 500 people.</p>
+                    <p class="mt-1 text-sm font-bold bg-gray-100 p-2 inline-block">The Danger: Groupthink in focus groups. And in surveys, people suffer from the Dunning-Kruger effect (they don't know what they don't know). Use surveys ONLY to validate data you already found via observation.</p>
+                </div>
+            </div>
+
+            <!-- QUIZ BLOCK 4 -->
+            <div class="quiz-container">
+                <h4 class="font-bold text-xl mb-4 text-blue-700">Audit 4: Choose your Weapon</h4>
+                
+                <!-- Q1 -->
+                <div class="mb-6 pb-6 border-b-2 border-gray-300">
+                    <p class="font-bold mb-3">1. You need to figure out why the new "Account Handoff" process between Sales and Customer Success is failing. What is the single best way to find the root cause?</p>
+                    <div class="flex flex-col gap-2">
+                        <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q4', 1, false, 'Bronze standard. They will just blame each other in the survey.')">A. Send a survey to both teams asking them to rate the process from 1 to 5.</button>
+                        <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q4', 1, false, 'Better, but in a group setting, dominant personalities will take over and junior reps won\'t share their real struggles.')">B. Host a joint focus group with Sales and CS to hash it out.</button>
+                        <button class="btn-aggressive btn-alt text-left text-sm" onclick="answerQuiz('q4', 1, true, 'Gold Standard. You watch the physical handover. You will likely see that the CRM fields Sales uses don\'t map to the dashboard CS looks at. Observation wins.')">C. Sit silently on a live handoff call and track exactly what screens they are looking at and where the confusion starts.</button>
+                    </div>
+                    <div id="feedback-q4-1" class="hidden transition-all text-base mt-2"></div>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <p class="font-bold mb-3">2. Why are "Self-Reporting Surveys" dangerous if used as the *only* tool for an LNA?</p>
+                    <div class="flex flex-col gap-2">
+                        <button class="btn-aggressive btn-alt text-left text-sm" onclick="answerQuiz('q4', 2, true, 'Nailed it. The Dunning-Kruger effect. People who are bad at a skill usually lack the self-awareness to know they are bad at it, so they will self-report that they don\'t need training on it.')">A. Because people often don't know what they don't know, leading to inaccurate self-diagnoses.</button>
+                        <button class="btn-aggressive btn-wrong text-left text-sm" onclick="answerQuiz('q4', 2, false, 'Surveys are actually very fast, which is why lazy IDs rely on them too much.')">B. Because surveys take months to process and analyze.</button>
+                    </div>
+                    <div id="feedback-q4-2" class="hidden transition-all text-base mt-2"></div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="stark-divider reveal">
+
+        <!-- SECTION 5: Assignments -->
+        <section class="reveal bg-white border-4 border-black p-8 shadow-[8px_8px_0px_#2563eb] mb-12">
+            <h2 class="text-3xl font-bold mb-4 uppercase text-blue-700 border-b-4 border-black pb-2">Module Wrap-Up & Assignments</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                <!-- Homework -->
+                <div class="bg-gray-100 p-6 border-2 border-black relative hover:-translate-y-1 transition-transform">
+                    <div class="absolute -top-4 -left-4 bg-yellow-400 text-black font-bold px-3 py-1 border-2 border-black transform -rotate-3">PRE-READS</div>
+                    <h3 class="text-xl font-bold mb-3 mt-2">Homework Activity</h3>
+                    <p class="text-sm text-gray-700 mb-4">Before we meet for the class activity, you must complete your assigned readings.</p>
+                    <ul class="list-disc pl-5 font-medium space-y-2 text-sm">
+                        <li><strong>Introduction to Needs Analysis:</strong> The evolution from order-taking to consulting.</li>
+                        <li><strong>Performance Analysis Frameworks:</strong> A deeper dive into Mager & Pipe and Thomas Gilbert's models.</li>
+                    </ul>
+                </div>
+
+                <!-- Class Activity -->
+                <div class="bg-black text-white p-6 border-2 border-black relative hover:-translate-y-1 transition-transform">
+                    <div class="absolute -top-4 -right-4 bg-red-600 text-white font-bold px-3 py-1 border-2 border-black transform rotate-3">THE GAUNTLET</div>
+                    <h3 class="text-xl font-bold mb-3 mt-2 text-yellow-400">Individual Activity (Project)</h3>
+                    <p class="text-sm text-gray-300 mb-4">We aren't doing theory. You will tackle a messy, realistic business requirement from a "VP of Operations" on your own.</p>
+                    <div class="bg-gray-800 p-3 border-l-4 border-yellow-400">
+                        <strong class="text-white">Your Mission:</strong> Build an end-to-end LNA Strategy.
+                        <ul class="list-disc pl-5 mt-2 text-xs text-gray-300 space-y-2">
+                            <li>Identify the Business vs. Performance needs.</li>
+                            <li>Formulate the exact interview questions you will ask the SME.</li>
+                            <li>Diagnose the gap: Is it Knowledge, Skill, Attitude, or Environment?</li>
+                            <li>Defend your diagnosis in a 1-page consulting brief.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="stark-divider reveal">
+
+        <!-- FOOTER: Further Exploration -->
+        <section class="reveal bg-black text-white p-8 border-l-8 border-yellow-400 mt-12 mb-12 shadow-[8px_8px_0px_#2563eb]">
+            <h2 class="text-3xl font-bold mb-4 flex items-center gap-3">
+                <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Further Exploration (The Real Stuff)
+            </h2>
+            <p class="mb-6 text-gray-300 text-lg">Don't just read instructional design blogs. Read about root-cause analysis, business strategy, and human behavior. Here is your required reading for mastering the LNA.</p>
+            
+            <ul class="space-y-6 text-lg">
+                <li class="group">
+                    <a href="https://hbr.org/2012/09/are-you-solving-the-right-problem" target="_blank" class="text-yellow-400 group-hover:text-yellow-300 underline font-bold transition flex items-center gap-2">
+                        HBR: Are You Solving the Right Problem? <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                    <p class="text-base text-gray-400 mt-1">Before you build a training module, read this. It explores why most corporate initiatives fail—they solve the wrong problem perfectly. A masterclass in reframing the "Performance Need" during your diagnostic phase.</p>
+                </li>
+                <li class="group">
+                    <a href="https://hbr.org/2019/10/where-companies-go-wrong-with-learning-and-development" target="_blank" class="text-yellow-400 group-hover:text-yellow-300 underline font-bold transition flex items-center gap-2">
+                        HBR: Where Companies Go Wrong with L&D <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                    <p class="text-base text-gray-400 mt-1">A fantastic read detailing why the "Environment" (Thomas Gilbert's theory) is usually the culprit. Training fails if the organizational system and management structure don't support the new behavior.</p>
+                </li>
+                <li class="group">
+                    <a href="https://hbr.org/2018/05/the-surprising-power-of-questions" target="_blank" class="text-yellow-400 group-hover:text-yellow-300 underline font-bold transition flex items-center gap-2">
+                        HBR: The Surprising Power of Questions <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                    <p class="text-base text-gray-400 mt-1">If you want to be great at the "Interviews" phase of the LNA, you have to know how to ask the right questions to extract the truth from stakeholders and SMEs. This article breaks down the science of inquiry.</p>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <script>
+        // Content Toggle Logic (kept for extensibility)
+        function toggleContent(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('visible')) {
+                el.classList.remove('visible');
+                setTimeout(() => el.style.display = 'none', 300);
+            } else {
+                el.style.display = 'block';
+                // Trigger reflow
+                void el.offsetWidth;
+                el.classList.add('visible');
+            }
+        }
+
+        // Universal Quiz Logic for Module 2
+        function answerQuiz(blockId, qId, isCorrect, feedbackMsg) {
+            const feedbackEl = document.getElementById(`feedback-${blockId}-${qId}`);
+            feedbackEl.classList.remove('hidden');
+            
+            // Force reflow to restart animation if clicked multiple times
+            void feedbackEl.offsetWidth; 
+            
+            if (isCorrect) {
+                feedbackEl.innerHTML = `🎯 <strong>Nailed it.</strong> ${feedbackMsg}`;
+                feedbackEl.className = "mt-4 p-4 bg-green-200 border-4 border-black text-green-900 visible shadow-[4px_4px_0px_#000]";
+            } else {
+                feedbackEl.innerHTML = `❌ <strong>Nope.</strong> ${feedbackMsg}`;
+                feedbackEl.className = "mt-4 p-4 bg-red-200 border-4 border-black text-red-900 visible shadow-[4px_4px_0px_#000]";
+            }
+        }
+
+        // Scroll Animation Observer Logic
+        document.addEventListener("DOMContentLoaded", () => {
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                    }
+                });
+            }, {
+                threshold: 0.1, // Trigger when 10% of the element is visible
+                rootMargin: "0px 0px -50px 0px" // Slightly before the bottom of viewport
+            });
+
+            reveals.forEach(reveal => {
+                revealOnScroll.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3: Designing the Curriculum</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdfbf7; /* Soft cream to prevent eye strain */
+  --surface: #ffffff;
+  --black: #0f172a;
+  
+  /* Popping Neo-Brutalist Colors */
+  --indigo: #4f46e5;
+  --indigo-light: #e0e7ff;
+  --yellow: #fde047;
+  --green: #10b981;
+  --green-light: #d1fae5;
+  --red: #ef4444;
+  --red-light: #fee2e2;
+  
+  --font-main: 'Space Grotesk', sans-serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--black);font-family:var(--font-main);line-height:1.7;overflow-x:hidden}
+
+/* Progress */
+#prog{position:fixed;top:0;left:0;height:6px;background:var(--indigo);width:0;z-index:999;transition:width .15s}
+
+/* Layout */
+.shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh;max-width:1400px;margin:0 auto; border-left: 4px solid var(--black); border-right: 4px solid var(--black); background: var(--bg);}
+
+/* Sidebar */
+nav{position:sticky;top:0;height:100vh;border-right:4px solid var(--black);display:flex;flex-direction:column;overflow-y:auto;padding:0; background: var(--surface);}
+.nav-head{padding:32px 24px 24px;border-bottom:4px solid var(--black); background: var(--yellow);}
+.nav-tag{font:700 12px/1 var(--font-main);letter-spacing:.1em;text-transform:uppercase;color:var(--black);margin-bottom:10px}
+.nav-title{font:800 18px/1.2 var(--font-main);color:var(--black)}
+.nav-links{padding:24px 16px;flex:1}
+.nav-links a{display:flex;align-items:center;gap:12px;padding:12px 16px;border: 2px solid transparent; border-radius:0;text-decoration:none;color:var(--black);font-size:14px;font-weight: 600; transition:all .2s;margin-bottom:8px}
+.nav-links a:hover{background:var(--indigo-light); border: 2px solid var(--black); transform: translate(-2px, -2px); box-shadow: 2px 2px 0px var(--black);}
+.nav-links a.on{background:var(--indigo);color:#fff; border: 2px solid var(--black); box-shadow: 4px 4px 0px var(--black);}
+.nav-links a .n{font:700 12px/1 var(--font-main);background: var(--black); color: #fff; padding: 4px 6px; flex-shrink:0}
+.nav-links a.on .n{background: #fff; color: var(--black);}
+
+/* Main */
+main{min-width:0; padding-bottom: 100px;}
+
+/* Marquee */
+.marquee-container { width: 100%; overflow: hidden; background: var(--black); color: var(--yellow); padding: 12px 0; border-bottom: 4px solid var(--black); white-space: nowrap; border-top: 4px solid var(--black);}
+.marquee-text { display: inline-block; font-weight: 900; font-size: 1.1rem; text-transform: uppercase; animation: marquee 25s linear infinite; }
+@keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+/* Hero */
+.hero{padding:80px 60px 60px;border-bottom:4px solid var(--black);position:relative;overflow:hidden; background: var(--surface);}
+.hero-eyebrow{font:800 12px/1 var(--font-main);letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin-bottom:20px;display:flex;align-items:center;gap:14px}
+.hero h1{font:900 64px/1.05 var(--font-main);letter-spacing:-.02em;color:var(--black);margin-bottom:24px; text-transform: uppercase;}
+.hero h1 i{font-style:normal;color:var(--indigo); position: relative; display: inline-block;}
+.hero h1 i::after { content: ''; position: absolute; bottom: 8px; left: 0; width: 100%; height: 12px; background: var(--yellow); z-index: -1; transform: rotate(-1deg); }
+.hero-sub{font-size:20px;font-weight:500;line-height:1.6;color:var(--black);max-width:700px;margin-bottom:32px}
+
+/* Sections */
+.sec{padding:70px 60px;border-bottom:4px solid var(--black)}
+.eyebrow{font:800 12px/1 var(--font-main);letter-spacing:.1em;text-transform:uppercase;color:var(--indigo);margin-bottom:16px; display: inline-block; border: 2px solid var(--black); padding: 4px 10px; background: var(--yellow);}
+.sec h2{font:900 42px/1.1 var(--font-main);color:var(--black);margin-bottom:32px; text-transform: uppercase;}
+.sec h3{font:800 26px/1.2 var(--font-main);color:var(--black);margin:56px 0 20px}
+p{color:var(--black);margin-bottom:24px;font-size:17px; font-weight: 400;}
+
+/* Content Elements */
+.pq{margin:44px 0;padding:32px; border: 4px solid var(--black);background:var(--indigo); box-shadow: 8px 8px 0px var(--black); font:700 22px/1.4 var(--font-main);color:#fff}
+.eg{margin:36px 0;padding:32px;background:var(--yellow);border:4px solid var(--black);position:relative; box-shadow: 6px 6px 0px var(--black);}
+.eg::before{content:'Mentor\'s Note';position:absolute;top:-16px;left:24px;background:var(--black);color:#fff;font:800 12px/1 var(--font-main);letter-spacing:.1em;text-transform:uppercase;padding:8px 16px;}
+.cl{margin:32px 0;padding:24px;background:var(--surface);border:4px solid var(--black); font-size:16px; font-weight: 500;}
+
+/* Buttons */
+.btn-aggressive { background-color: var(--indigo); color: white; border: 4px solid var(--black); box-shadow: 4px 4px 0px var(--black); transition: all 0.1s ease-in-out; font-weight: 800; font-size: 15px; padding: 14px 24px; cursor: pointer; display: inline-block; font-family: var(--font-main);}
+.btn-aggressive:active { box-shadow: 0px 0px 0px var(--black); transform: translate(4px, 4px); background-color: #4338ca;}
+
+/* Case Study Blocks / Blueprints */
+.blueprint-block { margin: 24px 0; border: 4px solid var(--black); background: var(--surface); box-shadow: 4px 4px 0px var(--black); transition: transform 0.1s, box-shadow 0.1s;}
+.blueprint-block:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--black);}
+.blueprint-head { padding: 20px 24px; font: 800 20px/1 var(--font-main); background: var(--surface); color: var(--black); border-bottom: 4px solid transparent; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.blueprint-head.open { border-bottom: 4px solid var(--black); background: var(--indigo-light); }
+.blueprint-body { padding: 24px; background: var(--bg); font-size: 16px; color: var(--black); display: none;}
+.blueprint-body.open { display: block; animation: slideDown 0.2s ease-out; }
+
+/* Grid Layouts */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 40px 0; }
+.card { background: var(--surface); border: 4px solid var(--black); padding: 32px; box-shadow: 8px 8px 0px var(--black); }
+.card h4 { font: 800 24px/1.2 var(--font-main); color: var(--black); margin-bottom: 16px; }
+.card .tag { display: inline-block; padding: 6px 12px; background: var(--black); color: #fff; font: 800 12px/1 var(--font-main); text-transform: uppercase; margin-bottom: 16px; }
+
+/* Interactive Quizzes */
+.quiz-box { margin: 48px 0; padding: 40px; background: var(--surface); border: 4px solid var(--black); box-shadow: 8px 8px 0px var(--black); position: relative; }
+.quiz-box::before { content: 'TACTICAL AUDIT'; position: absolute; top: -16px; right: 24px; background: var(--indigo); color: #fff; font-weight: 800; padding: 8px 16px; font-size: 0.8rem; letter-spacing: 0.1em; border: 4px solid var(--black);}
+.quiz-q { margin-bottom: 40px; }
+.quiz-q:last-child { margin-bottom: 0; }
+.quiz-q p { font-weight: 700; color: var(--black); margin-bottom: 20px; font-size: 18px; }
+.quiz-opts { display: flex; flex-direction: column; gap: 12px; }
+.q-btn { background: var(--bg); border: 4px solid var(--black); padding: 16px 20px; color: var(--black); font-family: var(--font-main); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.1s; box-shadow: 4px 4px 0px transparent;}
+.q-btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--black); background: var(--surface);}
+.q-feedback { margin-top: 20px; padding: 20px; border: 4px solid var(--black); font-size: 16px; line-height: 1.6; display: none; font-weight: 600;}
+.q-feedback.correct { display: block; background: var(--green-light); box-shadow: 4px 4px 0px var(--green); }
+.q-feedback.incorrect { display: block; background: var(--red-light); box-shadow: 4px 4px 0px var(--red); }
+
+/* Assignment Box */
+.assignment { margin: 40px 0; border: 4px solid var(--black); padding: 40px; background: var(--indigo); color: white; box-shadow: 8px 8px 0px var(--black);}
+.assignment h3 { margin-top: 0; color: var(--yellow); text-transform: uppercase; font-weight: 900;}
+
+/* Entrance animation */
+.sec, .hero { animation: fadeUp .6s both cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.sec:nth-child(2) { animation-delay: .1s; }
+.sec:nth-child(3) { animation-delay: .2s; }
+
+@media(max-width:1024px){
+  .shell{grid-template-columns:1fr; border-left: none; border-right: none;}
+  nav{position:relative;height:auto;border-right:none;border-bottom:4px solid var(--black); z-index: 10;}
+  .nav-links{display:flex;flex-wrap:wrap;gap:8px;padding:24px}
+  .nav-links a { margin-bottom: 0; }
+  .grid-2{grid-template-columns:1fr}
+  .hero, .sec { padding: 40px 24px; }
+  .hero h1 { font-size: 48px; }
+}
+</style>
+</head>
+<body>
+
+<div class="marquee-container">
+  <div class="marquee-text">
+      MODULE 3: DESIGNING THE CURRICULUM // STOP BUILDING EVENTS, START ARCHITECTING CAMPAIGNS // MODULE 3 // 
+  </div>
+</div>
+
+<div id="prog"></div>
+
+<div class="shell">
+
+<nav>
+  <div class="nav-head">
+    <div class="nav-tag">Module 03</div>
+    <div class="nav-title">Designing the Curriculum</div>
+  </div>
+  <div class="nav-links">
+    <a href="#intro" class="on"><span class="n">00</span>The Drafting Table</a>
+    <a href="#visioning"><span class="n">01</span>Visioning the Journey</a>
+    <a href="#archetypes"><span class="n">02</span>The Archetypes</a>
+    <a href="#cognition"><span class="n">03</span>The Cognitive Engine</a>
+    <a href="#components"><span class="n">04</span>Macro Structure</a>
+    <a href="#objectives"><span class="n">05</span>Forging Objectives</a>
+    <a href="#assignment"><span class="n">06</span>The Gauntlet</a>
+  </div>
+</nav>
+
+<main>
+
+<div class="hero" id="intro">
+  <div class="hero-eyebrow">Module 03 · Architecture Phase</div>
+  <h1>The Blueprint<br><i>Design</i></h1>
+  <p class="hero-sub">You’ve diagnosed the root cause. The stakeholders are aligned. The budget is approved. Now, step up to the drafting table. It’s time to architect the journey.</p>
+  
+  <div class="pq">"Amateurs decorate rooms. Professionals architect buildings. Curriculum design is the structural engineering of human capability."</div>
+  
+  <p>In Module 2, you acted as a Performance Consultant. You fought through the "Lubricant Trap," stripped away the jargon, and successfully identified a massive skill gap in your organization.</p>
+  
+  <p>Right now, your instinct might be to open your authoring tool and start building a slide deck. <strong style="background: var(--yellow); padding: 0 4px;">Stop.</strong> If you skip the curriculum design phase, you aren't building a learning journey; you are just creating a random assortment of events. Today, I'll guide you through visioning the high-level solution, structuring the components, and forging iron-clad objectives using Bloom's Taxonomy.</p>
+</div>
+
+<section class="sec" id="visioning">
+  <div class="eyebrow">01 · The 30,000-Foot View</div>
+  <h2>Visioning the Learner Journey</h2>
+
+  <p>What is Curriculum Design? At its core, it is the strategic sequencing of learning experiences to bridge the gap between a learner's current state and their desired future performance.</p>
+  
+  <p>Before you outline a single topic, you must <strong>vision the high-level training solution</strong>. The greatest mistake L&D professionals make is assuming learning happens in a 60-minute vacuum (the "Event-Based" mindset). Real learning is a campaign.</p>
+
+  <div class="grid-2">
+    <div class="card" style="background: var(--red-light);">
+      <span class="tag" style="background: var(--red);">The Amateur Trap</span>
+      <h4>The "Event" Approach</h4>
+      <p style="font-size: 16px;">Assuming the learner walks into a 2-hour VILT session empty-handed, receives a massive data dump of information, takes a 10-question quiz, and returns to their desk fully transformed.</p>
+      <p style="font-size: 16px; font-weight: 800; color: var(--red); margin-top: 16px; text-transform: uppercase;">Result: 70% knowledge decay in 48 hours.</p>
+    </div>
+
+    <div class="card" style="background: var(--green-light);">
+      <span class="tag" style="background: var(--green);">The Pro Standard</span>
+      <h4>The "Campaign" Journey</h4>
+      <p style="font-size: 16px;">Mapping a timeline. Pre-work to activate prior knowledge. A live session focused entirely on <em>practice</em> (not lecturing). Follow-up job aids, manager coaching rubrics, and spaced micro-learning.</p>
+      <p style="font-size: 16px; font-weight: 800; color: var(--green); margin-top: 16px; text-transform: uppercase;">Result: Sustainable behavior change.</p>
+    </div>
+  </div>
+
+  <div class="eg">
+    <p style="margin-bottom: 16px; font-weight: 600;">Listen closely:</p>
+    <p>If your LNA revealed that new managers lack the skill to handle difficult conversations, your "Curriculum Vision" shouldn't be "A 60-minute module on communication."</p>
+    <p class="mt-4">Your vision should be: <em>"A 4-week blended journey. Week 1: E-learning on the framework. Week 2: Live roleplay workshop. Week 3: Peer-to-peer coaching. Week 4: First recorded conversation review."</em> You are designing a timeline of experiences, not just a document.</p>
+  </div>
+
+  <div class="quiz-box">
+    <div class="quiz-q">
+      <p>1. When visioning a high-level training solution, why is it critical to adopt a "Campaign" mindset rather than an "Event" mindset?</p>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkAnswer(this, false, 'No. While it might impress stakeholders, that is an ego metric. The actual reason is rooted in cognitive science.')">A. Because multi-week campaigns look more impressive to leadership and justify higher budgets.</button>
+        <button class="q-btn" onclick="checkAnswer(this, true, 'Spot on. Human memory decays rapidly. A campaign allows for spaced repetition, practice, and on-the-job reinforcement, which are required to combat the forgetting curve.')">B. Because true behavior change requires spaced repetition, practice, and reinforcement over time.</button>
+        <button class="q-btn" onclick="checkAnswer(this, false, 'No. An event is much faster and cheaper to design than a comprehensive campaign.')">C. Because it is faster and cheaper to design a multi-week campaign than a single event.</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THE ARCHETYPES -->
+<section class="sec" id="archetypes">
+  <div class="eyebrow">02 · Architectural Blueprints</div>
+  <h2>The 4 Curriculum Archetypes</h2>
+
+  <p>You wouldn't build a stadium using the blueprints for a coffee shop. In the same way, the curriculum architecture must drastically shift based on the <em>type</em> of training requirement you diagnosed in Module 2. Here is the master playbook for the four primary archetypes of corporate learning.</p>
+
+  <div class="grid-2">
+    <!-- Archetype 1 -->
+    <div class="card" style="box-shadow: 8px 8px 0px var(--red); border-color: var(--red);">
+      <span class="tag" style="background: var(--red);">01. Compliance & Regulatory</span>
+      <h4 style="color: var(--black);">The High-Stakes Mandate</h4>
+      <p style="font-size: 15px; margin-bottom: 12px;"><strong>The Context:</strong> Data privacy, safety, legal. High organizational risk, but extremely low learner motivation.</p>
+      <p style="font-size: 15px; margin-bottom: 12px; color: var(--red); font-weight: 700;"><span style="font-size: 20px; vertical-align: sub;">❌</span> The Trap: The 60-minute "Click Next" legal text dump.</p>
+      <p style="font-size: 15px; font-weight: 600;"><span style="font-size: 20px; vertical-align: sub;">✅</span> The Pro Architecture:</p>
+      <ul style="font-size: 15px; margin-left: 20px; margin-bottom: 16px;">
+        <li style="margin-bottom: 8px;"><strong>Test-Out Strategy:</strong> Let veterans take the final assessment immediately. Only force them to review topics they fail.</li>
+        <li style="margin-bottom: 8px;"><strong>Scenario-Based:</strong> Don't teach the law; teach the <em>consequence</em>. Put them in a simulated phishing attack immediately.</li>
+        <li><strong>Spaced Pulses:</strong> 5-minute micro-scenarios pushed via Slack/Teams every month, rather than one massive annual course.</li>
+      </ul>
+    </div>
+
+    <!-- Archetype 2 -->
+    <div class="card" style="box-shadow: 8px 8px 0px var(--indigo); border-color: var(--indigo);">
+      <span class="tag" style="background: var(--indigo);">02. Systems & Technical</span>
+      <h4 style="color: var(--black);">The Software Rollout</h4>
+      <p style="font-size: 15px; margin-bottom: 12px;"><strong>The Context:</strong> A new CRM, HR portal, or proprietary tool. Heavy cognitive load.</p>
+      <p style="font-size: 15px; margin-bottom: 12px; color: var(--red); font-weight: 700;"><span style="font-size: 20px; vertical-align: sub;">❌</span> The Trap: A 2-hour screen-share VILT session where no one clicks anything.</p>
+      <p style="font-size: 15px; font-weight: 600;"><span style="font-size: 20px; vertical-align: sub;">✅</span> The Pro Architecture:</p>
+      <ul style="font-size: 15px; margin-left: 20px; margin-bottom: 16px;">
+        <li style="margin-bottom: 8px;"><strong>Show Me / Try Me / Test Me:</strong> A 3-step simulation format. Watch the click-path, physically practice it in a sandbox, then do it without prompts.</li>
+        <li><strong>Performance Support:</strong> The actual "curriculum" is a searchable wiki of 2-minute video snippets and 1-page PDF quick-reference guides embedded directly in the software itself.</li>
+      </ul>
+    </div>
+
+    <!-- Archetype 3 -->
+    <div class="card" style="box-shadow: 8px 8px 0px var(--green); border-color: var(--green);">
+      <span class="tag" style="background: var(--green);">03. Behavioral & Soft Skills</span>
+      <h4 style="color: var(--black);">The Culture Shift</h4>
+      <p style="font-size: 15px; margin-bottom: 12px;"><strong>The Context:</strong> Leadership, conflict resolution, giving feedback. Requires un-learning bad habits.</p>
+      <p style="font-size: 15px; margin-bottom: 12px; color: var(--red); font-weight: 700;"><span style="font-size: 20px; vertical-align: sub;">❌</span> The Trap: Using only asynchronous e-learning for human behavior.</p>
+      <p style="font-size: 15px; font-weight: 600;"><span style="font-size: 20px; vertical-align: sub;">✅</span> The Pro Architecture (Blended Campaign):</p>
+      <ul style="font-size: 15px; margin-left: 20px; margin-bottom: 16px;">
+        <li style="margin-bottom: 8px;"><strong>Flipped Classroom:</strong> Deliver the theory (the framework) via a 15-minute e-learning module <em>before</em> the live session.</li>
+        <li style="margin-bottom: 8px;"><strong>The Live Lab:</strong> 90% of the live session is devoted to awkward, high-pressure roleplay with peer feedback.</li>
+        <li><strong>Cohort Accountability:</strong> Post-session groups that meet bi-weekly to discuss actual interactions they had on the floor.</li>
+      </ul>
+    </div>
+
+    <!-- Archetype 4 -->
+    <div class="card" style="box-shadow: 8px 8px 0px var(--yellow); border-color: var(--yellow);">
+      <span class="tag" style="background: var(--black); color: var(--yellow);">04. Sales & Product Enablement</span>
+      <h4 style="color: var(--black);">The Revenue Engine</h4>
+      <p style="font-size: 15px; margin-bottom: 12px;"><strong>The Context:</strong> A new product launch or competitive defense. Highly volatile, high speed.</p>
+      <p style="font-size: 15px; margin-bottom: 12px; color: var(--red); font-weight: 700;"><span style="font-size: 20px; vertical-align: sub;">❌</span> The Trap: A 50-slide deck on "Product Features."</p>
+      <p style="font-size: 15px; font-weight: 600;"><span style="font-size: 20px; vertical-align: sub;">✅</span> The Pro Architecture:</p>
+      <ul style="font-size: 15px; margin-left: 20px; margin-bottom: 16px;">
+        <li style="margin-bottom: 8px;"><strong>Battlecards over Courses:</strong> 1-page tactical summaries of how to trap-set against competitors.</li>
+        <li style="margin-bottom: 8px;"><strong>Video Pitching:</strong> Have reps record a 3-minute pitch on their webcam and submit it for manager grading.</li>
+        <li><strong>Gamification:</strong> Leaderboards for course completion and field application to tap into their competitive nature.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <div class="quiz-q">
+      <p>2. You have been tasked with rolling out a mandatory "Anti-Bribery Policy" to a team of 500 field sales reps. Which architectural strategy is most appropriate?</p>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkAnswer(this, false, 'Incorrect. This is Archetype 3 (Soft Skills) architecture. You don\'t need live roleplay cohorts for reading a legal policy.')">A. A blended campaign with theory pre-reads and live roleplay cohorts.</button>
+        <button class="q-btn" onclick="checkAnswer(this, true, 'Spot on. This is Archetype 1 (Compliance). Respect their time. Let veterans test out, and put the rest through high-stakes scenario simulations rather than reading legal text.')">B. A test-out assessment up front, followed by scenario-based microlearning for those who fail.</button>
+        <button class="q-btn" onclick="checkAnswer(this, false, 'Incorrect. Battlecards and video pitches are Archetype 4 (Sales Enablement) tools.')">C. Create a competitive leaderboard where reps submit 3-minute video pitches on why bribery is bad.</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 THE COGNITIVE ENGINE -->
+<section class="sec" id="cognition">
+  <div class="eyebrow">03 · The Psychology of Design</div>
+  <h2>The Cognitive Reality: Why Designs Live or Die</h2>
+
+  <p>Why does a beautifully designed, million-dollar e-learning course fail, while a messy, hand-drawn battlecard saves the quarter? Because curriculum architecture without cognitive psychology is just pretty geometry.</p>
+  
+  <p>You must understand how the human brain perceives, filters, and encodes information. When a curriculum fails, it is usually because the designer fell victim to one of these three cognitive illusions.</p>
+
+  <!-- Cognitive Illusion 1 -->
+  <div style="margin-top: 40px; margin-bottom: 40px; border: 4px solid var(--black); background: var(--surface); box-shadow: 8px 8px 0px var(--indigo);">
+    <div style="background: var(--indigo); color: white; padding: 16px 24px; font-weight: 800; font-size: 20px; border-bottom: 4px solid var(--black);">
+      01. The Illusion of Competence (Perceptual Fluency)
+    </div>
+    <div style="padding: 32px;">
+      <p style="font-weight: 600; font-size: 18px; margin-bottom: 12px; color: var(--red);">Why it fails:</p>
+      <p style="margin-bottom: 24px;">When a learner watches a slick, well-produced video of an expert handling a difficult client, the brain processes it easily. This creates "perceptual fluency." The brain tricks the learner into thinking, <em>"I understand this easily, therefore I can DO it easily."</em> But passive consumption does not build neural pathways. When faced with a real angry client, the learner freezes.</p>
+      
+      <p style="font-weight: 600; font-size: 18px; margin-bottom: 12px; color: var(--green);">Why it works (The Fix): Desirable Difficulty.</p>
+      <p style="margin-bottom: 0;">You must artificially inject friction into the curriculum. Do not just let them watch the video. Pause the video halfway and force the learner to type out exactly what they would say next. Forcing the brain to struggle slightly (active retrieval) forces the myelin sheath to thicken around the neural pathway, encoding the skill permanently.</p>
+    </div>
+  </div>
+
+  <!-- Cognitive Illusion 2 -->
+  <div style="margin-bottom: 40px; border: 4px solid var(--black); background: var(--surface); box-shadow: 8px 8px 0px var(--yellow);">
+    <div style="background: var(--yellow); color: var(--black); padding: 16px 24px; font-weight: 800; font-size: 20px; border-bottom: 4px solid var(--black);">
+      02. The Transfer Problem (Context-Dependent Memory)
+    </div>
+    <div style="padding: 32px;">
+      <p style="font-weight: 600; font-size: 18px; margin-bottom: 12px; color: var(--red);">Why it fails:</p>
+      <p style="margin-bottom: 24px;">The brain tags memories with environmental cues. If you teach de-escalation skills in a quiet, air-conditioned boardroom with snacks, the brain links that skill to a calm environment. When the employee is yelled at on a chaotic, noisy sales floor, the brain literally cannot retrieve the "de-escalation file" because the environmental tags do not match.</p>
+      
+      <p style="font-weight: 600; font-size: 18px; margin-bottom: 12px; color: var(--green);">Why it works (The Fix): High-Fidelity Simulation.</p>
+      <p style="margin-bottom: 0;">Your curriculum must mimic the performance environment. If the job is high-stress and loud, the roleplay must be high-stress and loud. If they use a clunky, outdated software system on the floor, train them on that exact clunky system—do not build a "prettier" version for the training. Context is everything.</p>
+    </div>
+  </div>
+
+  <!-- Cognitive Illusion 3 -->
+  <div style="margin-bottom: 40px; border: 4px solid var(--black); background: var(--surface); box-shadow: 8px 8px 0px var(--green);">
+    <div style="background: var(--green); color: var(--black); padding: 16px 24px; font-weight: 800; font-size: 20px; border-bottom: 4px solid var(--black);">
+      03. Cognitive Overload (Schema Atrophy)
+    </div>
+    <div style="padding: 32px;">
+      <p style="font-weight: 600; font-size: 18px; margin-bottom: 12px; color: var(--red);">Why it fails:</p>
+      <p style="margin-bottom: 24px;">The human working memory can only hold 3 to 5 discrete pieces of information at once. If your module dumps 50 disconnected facts onto a slide, the working memory overflows, panics, and dumps <em>everything</em>. Zero encoding happens.</p>
+      
+      <p style="font-weight: 600; font-size: 18px; margin-bottom: 12px; color: var(--green);">Why it works (The Fix): Schema Attachment.</p>
+      <p style="margin-bottom: 0;">The brain needs a "Schema"—an existing mental coat rack to hang new information on. This is why Curriculum Design relies heavily on <strong>Analogies</strong> and <strong>Prior Knowledge Activation</strong>. Before teaching a complex new inventory system, ask: <em>"How do you organize your pantry at home?"</em> You activate the "pantry schema" and map the new software rules directly onto it. Learning becomes instantaneous.</p>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <div class="quiz-q">
+      <p>3. You review an e-learning course that features a highly polished video of an actor perfectly executing a sales pitch. The module ends with the text: "Now go try it!" <br><br>According to cognitive reality, what is the primary danger of this design?</p>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkAnswer(this, false, 'No. High production value isn\'t inherently bad, it\'s what the design lacks (friction) that causes the failure.')">A. The video is too high quality, making the learner feel inadequate.</button>
+        <button class="q-btn" onclick="checkAnswer(this, true, 'Spot on. It creates the Illusion of Competence. Passive consumption (perceptual fluency) tricks the brain into thinking it has acquired a skill, but without the struggle of active retrieval (desirable difficulty), the neural pathway is never forged.')">B. It creates "perceptual fluency." The learner feels they understand it because it was easy to watch, but without the friction of practice, no neural pathways are built.</button>
+        <button class="q-btn" onclick="checkAnswer(this, false, 'Working memory overflow happens with data dumps, not necessarily with a single video of a pitch.')">C. It causes working memory overflow by providing too much visual stimulus.</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="components">
+  <div class="eyebrow">04 · The Anatomy</div>
+  <h2>Components of a Curriculum</h2>
+
+  <p>Once you have the high-level vision, you need to build the skeleton. A curriculum is a nested hierarchy. If you don't structure it properly, the learner gets lost in a sea of disjointed information.</p>
+
+  <p class="mb-6 font-bold text-lg">The Standard Architecture:</p>
+
+  <div class="blueprint-block">
+    <div class="blueprint-head" onclick="toggleBlueprint(this)">
+      <span>1. The Program (The City)</span>
+      <span style="font-size: 28px; line-height: 1;">+</span>
+    </div>
+    <div class="blueprint-body">
+      <p>The overarching umbrella. E.g., <strong>"The First-Time Manager Excellence Program."</strong> It solves a massive, strategic business need. A program spans weeks or months.</p>
+    </div>
+  </div>
+
+  <div class="blueprint-block">
+    <div class="blueprint-head" onclick="toggleBlueprint(this)">
+      <span>2. The Modules (The Districts)</span>
+      <span style="font-size: 28px; line-height: 1;">+</span>
+    </div>
+    <div class="blueprint-body">
+      <p>Distinct, major pillars within the Program. E.g., <strong>"Module 1: Conflict Resolution"</strong> and <strong>"Module 2: Delegating Work."</strong> Each module feels like its own self-contained milestone.</p>
+    </div>
+  </div>
+
+  <div class="blueprint-block">
+    <div class="blueprint-head" onclick="toggleBlueprint(this)">
+      <span>3. The Topics (The Buildings)</span>
+      <span style="font-size: 28px; line-height: 1;">+</span>
+    </div>
+    <div class="blueprint-body">
+      <p>The specific, bite-sized lessons within a Module. Under Conflict Resolution, your topics might be: <em>Topic A: Identifying Triggers</em>, <em>Topic B: The De-escalation Framework</em>, <em>Topic C: Roleplay Simulation</em>.</p>
+    </div>
+  </div>
+
+  <h3 class="mt-12">The Twin Pillars of Objectives</h3>
+  <p>To bind this structure together, we rely on two types of objectives. Think of these as your GPS coordinates. If you confuse them, your curriculum will collapse under its own weight.</p>
+
+  <div class="grid-2">
+    <div class="card" style="box-shadow: 8px 8px 0px var(--indigo);">
+      <h4 style="color: var(--indigo);">Terminal Objectives</h4>
+      <p style="font-size: 15px; font-weight: 600;">What it is:</p>
+      <p style="font-size: 15px; margin-bottom: 16px;">The ultimate destination. What the learner will be able to DO at the very end of the Module or Program.</p>
+      <p style="font-size: 15px; font-weight: 600;">Example:</p>
+      <p style="font-size: 15px; background: var(--bg); padding: 12px; border: 2px solid var(--black);">"By the end of this module, learners will successfully mediate a dispute between two conflicting team members without escalating to HR."</p>
+      <span class="tag" style="background: var(--indigo); margin-top: 16px; margin-bottom: 0;">Scope: Broad, observable on the job</span>
+    </div>
+
+    <div class="card" style="box-shadow: 8px 8px 0px var(--green);">
+      <h4 style="color: var(--green);">Enabling Objectives</h4>
+      <p style="font-size: 15px; font-weight: 600;">What it is:</p>
+      <p style="font-size: 15px; margin-bottom: 16px;">The stepping stones. The specific knowledge or micro-skills required to eventually achieve the Terminal Objective.</p>
+      <p style="font-size: 15px; font-weight: 600;">Example:</p>
+      <p style="font-size: 15px; background: var(--bg); padding: 12px; border: 2px solid var(--black);">"Learners will be able to list the 4 stages of conflict escalation."</p>
+      <span class="tag" style="background: var(--green); margin-top: 16px; margin-bottom: 0;">Scope: Granular, tied directly to Topics</span>
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <div class="quiz-q">
+      <p>4. You are designing a curriculum for retail cashiers. Read the following statement: <br><br><span style="background: var(--yellow); padding: 4px;">"The learner will be able to identify the location of the barcode scanner on the register."</span><br><br>Is this a Terminal or Enabling objective?</p>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkAnswer(this, false, 'Incorrect. Finding the scanner is not the ultimate goal of their job; it is a micro-step required to achieve the larger goal.')">A. Terminal Objective</button>
+        <button class="q-btn" onclick="checkAnswer(this, true, 'Correct. This is a granular, foundational piece of knowledge required to eventually achieve the Terminal Objective (which would be \'Process a 10-item transaction in under 2 minutes\').')">B. Enabling Objective</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="objectives">
+  <div class="eyebrow">05 · The Micro Execution</div>
+  <h2>Forging Objectives with Bloom's</h2>
+
+  <p>In Module 1, we introduced Bloom's Taxonomy as an alignment tool. Now, you must wield it to actually write your Terminal and Enabling objectives. This is where precision matters.</p>
+  
+  <p>A poorly written objective (e.g., <em>"Understand the sales process"</em>) gives you no direction. How do you measure "understanding"? Do you slice open their brain and look inside? No. You must use <strong style="background: var(--indigo); color: #fff; padding: 2px 6px;">action verbs</strong>.</p>
+
+  <div class="cl">
+    <strong style="font-size: 18px; display: block; margin-bottom: 12px; text-transform: uppercase;">The Golden Rule of Alignment:</strong>
+    <p>Your <strong>Terminal Objectives</strong> usually live at the TOP of Bloom's Taxonomy (Apply, Analyze, Evaluate, Create) because they mirror real-world complex tasks.</p>
+    <p style="margin-bottom: 0;">Your <strong>Enabling Objectives</strong> often live at the BOTTOM of Bloom's (Remember, Understand) because they build the foundational knowledge needed to reach the top.</p>
+  </div>
+
+  <h3 class="mt-12 mb-6" style="margin-top: 48px;">The 6-Level Architectural Staircase</h3>
+  <p>To architect a journey, you have to know which step your learner is currently standing on. Here is the rigorous breakdown of Bloom's Taxonomy (Revised 2001) mapped directly to corporate L&D.</p>
+
+  <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 48px;">
+    <!-- Level 1 -->
+    <div style="background: var(--surface); border: 4px solid var(--black); padding: 20px; display: flex; align-items: flex-start; gap: 24px; box-shadow: 4px 4px 0px var(--black);">
+      <div style="background: var(--black); color: white; font-family: var(--font-main); font-weight: 900; font-size: 24px; padding: 12px 20px; text-align: center;">L1</div>
+      <div>
+        <h4 style="font-family: var(--font-main); font-weight: 800; font-size: 20px; color: var(--black); margin-bottom: 8px;">REMEMBER (The Foundation)</h4>
+        <p style="font-size: 15px; margin-bottom: 8px;"><strong>What it is:</strong> Recalling facts and basic concepts without necessarily understanding what they mean.</p>
+        <p style="font-size: 15px; color: var(--indigo); font-weight: 600;">Action Verbs: Define, List, State, Repeat, Name.</p>
+      </div>
+    </div>
+
+    <!-- Level 2 -->
+    <div style="background: var(--surface); border: 4px solid var(--black); padding: 20px; display: flex; align-items: flex-start; gap: 24px; box-shadow: 4px 4px 0px var(--black); margin-left: 20px;">
+      <div style="background: var(--black); color: white; font-family: var(--font-main); font-weight: 900; font-size: 24px; padding: 12px 20px; text-align: center;">L2</div>
+      <div>
+        <h4 style="font-family: var(--font-main); font-weight: 800; font-size: 20px; color: var(--black); margin-bottom: 8px;">UNDERSTAND (The Translation)</h4>
+        <p style="font-size: 15px; margin-bottom: 8px;"><strong>What it is:</strong> Explaining ideas or concepts in your own words. You know what the facts mean.</p>
+        <p style="font-size: 15px; color: var(--indigo); font-weight: 600;">Action Verbs: Classify, Describe, Discuss, Explain, Identify.</p>
+      </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div style="background: var(--surface); border: 4px solid var(--black); padding: 20px; display: flex; align-items: flex-start; gap: 24px; box-shadow: 4px 4px 0px var(--black); margin-left: 40px;">
+      <div style="background: var(--black); color: white; font-family: var(--font-main); font-weight: 900; font-size: 24px; padding: 12px 20px; text-align: center;">L3</div>
+      <div>
+        <h4 style="font-family: var(--font-main); font-weight: 800; font-size: 20px; color: var(--black); margin-bottom: 8px;">APPLY (The Execution)</h4>
+        <p style="font-size: 15px; margin-bottom: 8px;"><strong>What it is:</strong> Using the information in new, but predictable situations. This is the minimum threshold for most corporate training.</p>
+        <p style="font-size: 15px; color: var(--indigo); font-weight: 600;">Action Verbs: Execute, Implement, Solve, Use, Demonstrate.</p>
+      </div>
+    </div>
+
+    <!-- Level 4 -->
+    <div style="background: var(--surface); border: 4px solid var(--black); padding: 20px; display: flex; align-items: flex-start; gap: 24px; box-shadow: 4px 4px 0px var(--black); margin-left: 60px;">
+      <div style="background: var(--black); color: white; font-family: var(--font-main); font-weight: 900; font-size: 24px; padding: 12px 20px; text-align: center;">L4</div>
+      <div>
+        <h4 style="font-family: var(--font-main); font-weight: 800; font-size: 20px; color: var(--black); margin-bottom: 8px;">ANALYZE (The Diagnosis)</h4>
+        <p style="font-size: 15px; margin-bottom: 8px;"><strong>What it is:</strong> Drawing connections among ideas. Breaking a complex problem into its component parts to see how it works.</p>
+        <p style="font-size: 15px; color: var(--indigo); font-weight: 600;">Action Verbs: Differentiate, Organize, Relate, Compare, Contrast.</p>
+      </div>
+    </div>
+
+    <!-- Level 5 -->
+    <div style="background: var(--surface); border: 4px solid var(--black); padding: 20px; display: flex; align-items: flex-start; gap: 24px; box-shadow: 4px 4px 0px var(--black); margin-left: 80px;">
+      <div style="background: var(--black); color: white; font-family: var(--font-main); font-weight: 900; font-size: 24px; padding: 12px 20px; text-align: center;">L5</div>
+      <div>
+        <h4 style="font-family: var(--font-main); font-weight: 800; font-size: 20px; color: var(--black); margin-bottom: 8px;">EVALUATE (The Judgment)</h4>
+        <p style="font-size: 15px; margin-bottom: 8px;"><strong>What it is:</strong> Justifying a stand or decision. Making a critical judgment based on criteria and standards.</p>
+        <p style="font-size: 15px; color: var(--indigo); font-weight: 600;">Action Verbs: Appraise, Argue, Defend, Judge, Select, Critique.</p>
+      </div>
+    </div>
+
+    <!-- Level 6 -->
+    <div style="background: var(--surface); border: 4px solid var(--black); padding: 20px; display: flex; align-items: flex-start; gap: 24px; box-shadow: 4px 4px 0px var(--black); margin-left: 100px;">
+      <div style="background: var(--black); color: white; font-family: var(--font-main); font-weight: 900; font-size: 24px; padding: 12px 20px; text-align: center;">L6</div>
+      <div>
+        <h4 style="font-family: var(--font-main); font-weight: 800; font-size: 20px; color: var(--black); margin-bottom: 8px;">CREATE (The Innovation)</h4>
+        <p style="font-size: 15px; margin-bottom: 8px;"><strong>What it is:</strong> Producing new or original work. Combining elements to form a coherent or functional whole.</p>
+        <p style="font-size: 15px; color: var(--indigo); font-weight: 600;">Action Verbs: Design, Assemble, Construct, Formulate, Develop.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- The HBR Case Study -->
+  <div style="background: var(--yellow); border: 4px solid var(--black); box-shadow: 8px 8px 0px var(--black); padding: 32px; margin-bottom: 48px; position: relative;">
+    <div style="position: absolute; top: -16px; left: 24px; background: var(--black); color: white; padding: 6px 12px; font-weight: 800; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Real-World Case Study</div>
+    
+    <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 28px; color: var(--black);">The Great Leadership Mismatch</h3>
+    <p style="font-size: 15px; font-weight: 600; color: var(--black); margin-bottom: 16px;"><em>Inspired by the classic Harvard Business Review article "Why Leadership Training Fails—and What to Do About It" (Beer, Finnström, &amp; Willis).</em></p>
+    
+    <p style="color: var(--black); font-size: 16px; margin-bottom: 16px;">Corporations spend roughly $356 billion globally on training, with leadership development being the crown jewel. Yet, research shows that a staggering percentage of this training produces <strong>zero</strong> measurable change in corporate behavior.</p>
+    
+    <p style="color: var(--black); font-size: 16px; margin-bottom: 16px;">Why? It is a textbook Bloom's Taxonomy failure.</p>
+
+    <div style="background: var(--bg); border: 2px solid var(--black); padding: 20px; margin-top: 24px;">
+      <p style="margin-bottom: 12px;"><strong style="color: var(--red);">The Flawed Architecture:</strong> A corporation sends its managers to a 3-day offsite to learn a new "Agile Coaching Framework." The curriculum is designed with the objective: <em>"Managers will understand the 5 principles of Agile Coaching."</em> At the end of the week, managers take a multiple-choice test. They score 95%. They <em>understand</em> (Bloom's L2).</p>
+      
+      <p style="margin-bottom: 12px;"><strong style="color: var(--indigo);">The Reality Collision:</strong> The managers return to their desks. They face exhausted, defensive employees who are missing deadlines. The managers don't need to "Understand" the framework. They need to <strong>Analyze (L4)</strong> why the employee is defensive, <strong>Evaluate (L5)</strong> which coaching style to apply in the moment, and <strong>Apply (L3)</strong> the framework under extreme emotional stress.</p>
+
+      <p style="margin-bottom: 0;"><strong style="color: var(--green);">The Takeaway:</strong> Because the curriculum was architected for L2 (Understand) but the job required L5 (Evaluate), the training evaporated upon contact with reality. The managers reverted to their old authoritarian habits. <em>If the job requires L5 performance, you must architect the curriculum, the practice activities, and the assessment entirely at L5.</em></p>
+    </div>
+  </div>
+
+  <div style="background: var(--surface); border: 4px solid var(--black); box-shadow: 8px 8px 0px var(--black); margin: 48px 0;">
+    <div style="padding: 20px 24px; background: var(--black); font-family: var(--font-main); font-weight: 800; color: var(--yellow); letter-spacing: 0.1em; text-transform: uppercase;">The Objective Transformation</div>
+    <div style="padding: 32px;">
+      
+      <div style="margin-bottom: 32px; padding-bottom: 32px; border-bottom: 4px dashed var(--black);">
+        <p style="color: var(--red); font-weight: 800; margin-bottom: 12px; font-size: 18px; display: flex; align-items: center; gap: 8px;"><span style="font-size: 24px;">❌</span> The Amateur Statement (Vague)</p>
+        <p style="font-size: 18px; font-weight: 600; background: var(--bg); padding: 16px; border: 2px solid var(--black);">"Learners will appreciate the importance of data security."</p>
+        <p style="font-size: 15px; color: var(--black); margin-top: 12px; font-weight: 500;"><em>Mentor's Critique: You cannot measure "appreciation." This gives the developer no guidance on how to build the assessment.</em></p>
+      </div>
+
+      <div>
+        <p style="color: var(--green); font-weight: 800; margin-bottom: 12px; font-size: 18px; display: flex; align-items: center; gap: 8px;"><span style="font-size: 24px;">✅</span> The Pro Statement (Bloom's Aligned)</p>
+        <p style="font-size: 18px; font-weight: 600; background: var(--bg); padding: 16px; border: 2px solid var(--black);">"Learners will <span style="background: var(--yellow); padding: 0 4px;">evaluate</span> (L5) an incoming email and <span style="background: var(--yellow); padding: 0 4px;">categorize</span> (L4) it as either safe, spam, or a phishing threat."</p>
+        <p style="font-size: 15px; color: var(--black); margin-top: 12px; font-weight: 500;"><em>Mentor's Critique: Perfect. I know exactly what verb to test. The assessment will be an inbox simulation where they must categorize emails.</em></p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="quiz-box">
+    <div class="quiz-q">
+      <p>5. You need to write an Enabling Objective for a course on CPR. You want to ensure they know the correct ratio of chest compressions to breaths. Which of the following uses a proper, measurable Bloom's Taxonomy verb?</p>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkAnswer(this, false, 'No. \'Learn\' is an internal cognitive process. You cannot directly observe someone \'learning\' it.')">A. The learner will learn the correct ratio of compressions to breaths.</button>
+        <button class="q-btn" onclick="checkAnswer(this, true, 'Excellent. \'State\' is an observable, measurable action verb at the \'Remember\' level of Bloom\'s. You can easily test this with a simple question.')">B. The learner will state the correct ratio of compressions to breaths.</button>
+        <button class="q-btn" onclick="checkAnswer(this, false, 'No. \'Familiarize themselves\' is vague and impossible to measure objectively.')">C. The learner will familiarize themselves with the correct ratio.</button>
+      </div>
+      <div class="q-feedback"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="background: var(--indigo); border-bottom: none;" id="assignment">
+  <div class="eyebrow" style="background: var(--black); color: var(--yellow); border-color: var(--black);">06 · The Proving Ground</div>
+  <h2 style="color: #fff;">The Gauntlet</h2>
+
+  <p style="color: #fff; font-size: 18px; font-weight: 500;">You have the theory. You have the structural blueprints. Now, it is time to prove you can architect a solution. You are no longer dealing in hypotheticals; you are moving to the drafting table.</p>
+
+  <div class="assignment">
+    <h3>Class Activity: Architect the Curriculum</h3>
+    <p style="margin-bottom: 32px; font-size: 18px; font-weight: 500;">This is a case-based group assignment. You will be provided with a defined learning need/business requirement derived from a successful LNA. Your team must build the curriculum architecture.</p>
+    
+    <h4 style="font-family: var(--font-main); margin-bottom: 24px; font-size: 22px; font-weight: 800; border-bottom: 4px solid var(--black); padding-bottom: 12px;">Your Deliverables:</h4>
+    <ul style="list-style: none; font-size: 16px;">
+      <li style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 16px; border: 2px solid var(--black);">
+        <strong style="color: var(--yellow); font-size: 18px;">1. The Vision:</strong> A brief description of the high-level learner journey (Is it blended? Over what timeline?).
+      </li>
+      <li style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 16px; border: 2px solid var(--black);">
+        <strong style="color: var(--yellow); font-size: 18px;">2. The Structure:</strong> Break the solution down into logical Modules and subordinate Topics.
+      </li>
+      <li style="margin-bottom: 16px; background: rgba(0,0,0,0.2); padding: 16px; border: 2px solid var(--black);">
+        <strong style="color: var(--yellow); font-size: 18px;">3. Terminal Objectives:</strong> Write 1-2 high-level, observable Terminal Objectives using proper Bloom's verbs.
+      </li>
+      <li style="background: rgba(0,0,0,0.2); padding: 16px; border: 2px solid var(--black);">
+        <strong style="color: var(--yellow); font-size: 18px;">4. Enabling Objectives:</strong> Map out the granular Enabling Objectives required for at least one of your Topics.
+      </li>
+    </ul>
+
+    <button class="btn-aggressive" style="margin-top: 40px; background: var(--yellow); color: var(--black); font-size: 18px;">Prepare to Present to Stakeholders &rarr;</button>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+// Progress Bar
+const bar = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (window.scrollY / h * 100) + '%';
+});
+
+// Sidebar Active State
+const secs = document.querySelectorAll('section[id], div[id].hero');
+const links = document.querySelectorAll('.nav-links a');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('on'));
+      const a = document.querySelector(`.nav-links a[href="#${e.target.id}"]`);
+      if (a) a.classList.add('on');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+secs.forEach(s => obs.observe(s));
+
+// Toggle Blueprint Accordions
+function toggleBlueprint(headEl) {
+  const body = headEl.nextElementSibling;
+  const icon = headEl.querySelector('span:last-child');
+  
+  if (body.classList.contains('open')) {
+    body.classList.remove('open');
+    headEl.classList.remove('open');
+    icon.textContent = '+';
+  } else {
+    // Close others
+    document.querySelectorAll('.blueprint-body').forEach(b => {
+      b.classList.remove('open');
+      b.previousElementSibling.classList.remove('open');
+      b.previousElementSibling.querySelector('span:last-child').textContent = '+';
+    });
+    
+    body.classList.add('open');
+    headEl.classList.add('open');
+    icon.textContent = '−';
+  }
+}
+
+// Quiz Logic
+function checkAnswer(btn, isCorrect, feedbackText) {
+  const container = btn.closest('.quiz-q');
+  const feedback = container.querySelector('.q-feedback');
+  const allBtns = container.querySelectorAll('.q-btn');
+  
+  // Reset all buttons
+  allBtns.forEach(b => {
+    b.style.borderColor = 'var(--black)';
+    b.style.background = 'var(--bg)';
+    b.style.color = 'var(--black)';
+    b.style.boxShadow = '4px 4px 0px transparent';
+    b.style.transform = 'translate(0px, 0px)';
+  });
+
+  if (isCorrect) {
+    btn.style.borderColor = 'var(--green)';
+    btn.style.background = 'var(--surface)';
+    btn.style.boxShadow = '4px 4px 0px var(--black)';
+    btn.style.transform = 'translate(-2px, -2px)';
+    feedback.className = 'q-feedback correct';
+    feedback.innerHTML = `<strong>Accurate.</strong> ${feedbackText}`;
+  } else {
+    btn.style.borderColor = 'var(--red)';
+    btn.style.background = 'var(--surface)';
+    btn.style.boxShadow = '4px 4px 0px var(--black)';
+    btn.style.transform = 'translate(-2px, -2px)';
+    feedback.className = 'q-feedback incorrect';
+    feedback.innerHTML = `<strong>Review your logic.</strong> ${feedbackText}`;
+  }
+}
+</script>
+</body>
+</html>

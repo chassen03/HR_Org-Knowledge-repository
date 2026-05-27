@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 4: Creating the Design Document</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Dark Neo-Brutalist Palette */
+  --bg: #09090b; 
+  --surface: #18181b; 
+  --surface2: #27272a;
+  --border: #ffffff; 
+  --border2: #a1a1aa;
+  
+  /* High-Contrast Neons */
+  --cyan: #22d3ee;
+  --gold: #facc15;
+  --green: #34d399;
+  --red: #fb7185;
+  --purple: #c084fc;
+  
+  /* Text Colors */
+  --text: #ffffff;
+  --text2: #e4e4e7;
+  
+  /* Fonts */
+  --display: 'Fraunces', Georgia, serif;
+  --body: 'DM Sans', system-ui, sans-serif;
+  --mono: 'Space Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { font-size: 16px; background: var(--bg); }
+body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.7; overflow-x: hidden; }
+
+/* Top Navigation (Fixed Tabs) */
+.fixed-tabs {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  background: var(--bg);
+  border-bottom: 3px solid var(--border);
+  overflow-x: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+.tab-btn {
+  flex: 1;
+  min-width: 150px;
+  padding: 16px 12px;
+  background: transparent;
+  border: none;
+  border-right: 3px solid var(--border);
+  color: var(--text2);
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+}
+.tab-btn:last-child { border-right: none; }
+.tab-btn:hover { background: var(--surface2); color: var(--text); }
+.tab-btn.active { background: var(--cyan); color: var(--bg); box-shadow: inset 0 -4px 0 var(--border); }
+
+/* Tab Content Areas */
+.tab-content {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s ease-in-out;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+}
+.tab-content.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Typography & Elements */
+h1 { font: 800 56px/1.1 var(--display); color: var(--text); margin-bottom: 24px; text-transform: uppercase; text-shadow: 4px 4px 0px var(--purple); }
+h1 i { font-style: normal; color: var(--gold); text-shadow: none; -webkit-text-stroke: 1px var(--gold); }
+h2 { font: 800 36px/1.1 var(--display); color: var(--text); margin-bottom: 24px; text-transform: uppercase; text-shadow: 2px 2px 0px var(--surface2); }
+p { font-size: 18px; margin-bottom: 24px; color: var(--text2); }
+.lead { font-size: 22px; font-weight: 500; color: var(--text); border-bottom: 3px dashed var(--border2); padding-bottom: 24px; }
+
+/* Callouts & Quotes */
+.pq { margin: 40px 0; padding: 32px; border: 3px solid var(--border); background: var(--purple); box-shadow: 6px 6px 0px var(--border); font: 600 24px/1.4 var(--display); color: var(--bg); }
+.note-box { margin: 40px 0; padding: 32px; background: var(--surface); border: 3px solid var(--border); box-shadow: 6px 6px 0px var(--cyan); position: relative; }
+.note-box::before { content: 'THINK ABOUT IT'; position: absolute; top: -14px; left: 24px; background: var(--cyan); color: var(--bg); font: 800 12px/1 var(--mono); letter-spacing: .1em; padding: 6px 12px; border: 3px solid var(--border); }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 40px 0; }
+.card { background: var(--surface); border: 3px solid var(--border); padding: 32px; box-shadow: 6px 6px 0px var(--border); display: flex; flex-direction: column; transition: transform 0.2s;}
+.card:hover { transform: translate(-4px, -4px); box-shadow: 10px 10px 0px var(--border); }
+.card h4 { font: 800 24px/1.2 var(--display); color: var(--text); margin-bottom: 16px; border-bottom: 3px solid var(--border2); padding-bottom: 12px;}
+.tag { align-self: flex-start; padding: 6px 12px; background: var(--bg); color: var(--border); font: 800 12px/1 var(--mono); text-transform: uppercase; border: 3px solid var(--border); margin-bottom: 20px; box-shadow: 3px 3px 0px var(--border); }
+
+/* Flashcards */
+.flashcard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; margin: 40px 0; }
+.flashcard-container { perspective: 1000px; height: 300px; cursor: pointer; }
+.flashcard { width: 100%; height: 100%; position: relative; transition: transform 0.6s; transform-style: preserve-3d; }
+.flashcard.flipped { transform: rotateY(180deg); }
+.flashcard-front, .flashcard-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; border: 3px solid var(--border); text-align: center; }
+.flashcard-front { background: var(--surface); box-shadow: 6px 6px 0px var(--border); }
+.flashcard-back { background: var(--gold); color: var(--bg); transform: rotateY(180deg); box-shadow: -6px 6px 0px var(--border); }
+.flashcard-front h3 { font: 800 28px/1.1 var(--display); color: var(--cyan); }
+.flashcard-front p { font-family: var(--mono); font-size: 12px; color: var(--text3); margin-top: 16px; text-transform: uppercase; letter-spacing: 0.1em; }
+.flashcard-back h4 { font: 800 20px/1.2 var(--display); margin-bottom: 12px; }
+.flashcard-back p { color: var(--bg); font-weight: 500; font-size: 16px; }
+
+/* Interactive Quizzes */
+.quiz-box { margin: 40px 0; padding: 40px; background: var(--surface); border: 3px solid var(--border); box-shadow: 8px 8px 0px var(--border2); position: relative; }
+.quiz-box::before { content: 'TACTICAL AUDIT'; position: absolute; top: -14px; right: 24px; background: var(--border2); color: var(--bg); font-weight: 800; padding: 6px 12px; font-size: 12px; font-family: var(--mono); letter-spacing: 0.1em; border: 3px solid var(--border); }
+.quiz-opts { display: flex; flex-direction: column; gap: 12px; margin-top: 24px;}
+.q-btn { background: var(--bg); border: 3px solid var(--border); padding: 16px; color: var(--text); font-family: var(--body); font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; transition: all 0.1s; }
+.q-btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0px var(--border); background: var(--surface2); }
+.q-feedback { margin-top: 24px; padding: 20px; border: 3px solid var(--border); font-size: 16px; display: none; font-weight: 600; }
+.q-feedback.correct { display: block; background: var(--green); color: var(--bg); }
+.q-feedback.incorrect { display: block; background: var(--red); color: var(--bg); }
+
+/* Navigation Buttons (Next/Prev) */
+.nav-actions { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 40px; border-top: 3px solid var(--surface2); }
+.nav-btn { background: var(--cyan); color: var(--bg); border: 3px solid var(--border); padding: 16px 32px; font: 800 16px/1 var(--body); text-transform: uppercase; cursor: pointer; box-shadow: 6px 6px 0px var(--border); transition: all 0.1s; }
+.nav-btn:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0px var(--border); }
+.nav-btn:active { transform: translate(4px, 4px); box-shadow: 0px 0px 0px var(--border); }
+.nav-btn.prev { background: var(--surface2); color: var(--text); box-shadow: 4px 4px 0px var(--border); }
+
+@media(max-width: 768px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  h1 { font-size: 42px; }
+  .fixed-tabs { justify-content: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<!-- Fixed Top Navigation -->
+<nav class="fixed-tabs">
+  <button class="tab-btn active" onclick="switchTab('t1')">00. The Contract</button>
+  <button class="tab-btn" onclick="switchTab('t2')">01. Modes</button>
+  <button class="tab-btn" onclick="switchTab('t3')">02. Strategies</button>
+  <button class="tab-btn" onclick="switchTab('t4')">03. Flashcards</button>
+  <button class="tab-btn" onclick="switchTab('t5')">04. Assessments</button>
+  <button class="tab-btn" onclick="switchTab('t6')">05. The Gauntlet</button>
+</nav>
+
+<main>
+
+  <!-- TAB 1: INTRO -->
+  <section id="t1" class="tab-content active">
+    <h1>The Design<br><i>Document</i></h1>
+    <p class="lead">Welcome back. Have you ever spent weeks building a brilliant training program, only for a stakeholder to ask at the 11th hour, "Wait, can we just make this a quick PDF instead?"</p>
+    
+    <div class="pq">Heartbreaking, right? That stops today. The Design Document is your ultimate shield. It is the unbreakable contract between you and the business.</div>
+    
+    <p>Let's look at the journey you've taken so far. In <strong>Module 2 (Needs Analysis)</strong>, you figured out <em>why</em> the patient was bleeding. In <strong>Module 3 (Curriculum)</strong>, you sketched the blueprints for the hospital.</p>
+    
+    <p>Now? We write the exact surgical plan.</p>
+
+    <div class="note-box">
+      <p style="margin-bottom: 0;">If you nail this document, nobody can derail your project. In this module, we are going to unfold your learning solution layer by layer. We will lock in the <strong>Mode</strong>, choose the <strong>Strategy</strong>, and build the <strong>Assessment</strong>. Ready to take control?</p>
+    </div>
+
+    <div class="nav-actions" style="justify-content: flex-end;">
+      <button class="nav-btn" onclick="switchTab('t2')">Next: Modes (When & Where) &rarr;</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: MODES -->
+  <section id="t2" class="tab-content">
+    <h2>Modes: Sync vs. Async</h2>
+    <p class="lead">Do you know the fastest way to waste $50,000 in corporate budget? It's choosing the wrong delivery mode.</p>
+
+    <p>The "Mode" is simply the choice of <em>when</em> and <em>where</em> learning happens. It’s not about what’s trendy. It’s about respecting cognitive load and scale. Why force 50 people into a live Zoom room just to read a document to them?</p>
+
+    <div class="grid-2">
+      <!-- Asynchronous -->
+      <div class="card" style="box-shadow: 8px 8px 0px var(--cyan);">
+        <span class="tag" style="background: var(--cyan); color: var(--bg);">Asynchronous (Self-Paced)</span>
+        <h4 style="color: var(--cyan);">The Scalable Foundation</h4>
+        <p><strong>The Reality:</strong> Learning on your own time. E-learning, podcasts, reading a wiki.</p>
+        <p><strong>When to use it:</strong> When the information is straightforward, factual, and the exact same for everyone. If you don't need a live human to explain it, let them do it on their own time.</p>
+        <p style="margin-top: 16px; padding: 12px; background: var(--bg); border: 2px solid var(--border); font-size: 14px;"><strong>Example:</strong> Annual Data Privacy Compliance. The laws don't change based on who teaches them. Scale it asynchronously.</p>
+      </div>
+
+      <!-- Synchronous -->
+      <div class="card" style="box-shadow: 8px 8px 0px var(--purple);">
+        <span class="tag" style="background: var(--purple); color: var(--bg);">Synchronous (Live)</span>
+        <h4 style="color: var(--purple);">The Behavioral Lab</h4>
+        <p><strong>The Reality:</strong> Real-time, face-to-face (or screen-to-screen) interaction. Workshops, VILT.</p>
+        <p><strong>When to use it:</strong> Only when human debate, instant feedback, or emotional roleplay is absolutely necessary. Pulling people into a room is expensive.</p>
+        <p style="margin-top: 16px; padding: 12px; background: var(--bg); border: 2px solid var(--border); font-size: 14px;"><strong>Example:</strong> Pitching a new product. Reps need to practice overcoming real-world, messy objections from a human being. They need the live lab.</p>
+      </div>
+    </div>
+
+    <div class="quiz-box">
+      <div class="quiz-q">
+        <p>You are rolling out a new software interface. The interface is complex, but the clicking steps are identical every single time. What mode should you pick?</p>
+        <div class="quiz-opts">
+          <button class="q-btn" onclick="checkAnswer(this, false, 'Incorrect! Pulling hundreds of people off the floor for a live session just to watch someone click buttons is a massive waste of operational budget.')">A. Synchronous: A live 2-hour webinar walking them through the screens.</button>
+          <button class="q-btn" onclick="checkAnswer(this, true, 'Spot on! Software training is perfectly suited for asynchronous, self-paced simulations. They can safely practice without burning expensive instructor time.')">B. Asynchronous: A self-paced interactive software simulation.</button>
+        </div>
+        <div class="q-feedback"></div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn prev" onclick="switchTab('t1')">&larr; Back</button>
+      <button class="nav-btn" onclick="switchTab('t3')">Next: ID Strategies &rarr;</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: STRATEGIES -->
+  <section id="t3" class="tab-content">
+    <h2>ID Strategies: The "How"</h2>
+    <p class="lead">You've picked the envelope (Sync/Async). But what actually goes inside? How do you make the learning stick?</p>
+
+    <p>This is where you get to be creative. Let's look at three of the most powerful strategies used today, driven by real-world human behavior.</p>
+
+    <div class="grid-2">
+      <!-- Strategy 1 -->
+      <div class="card" style="box-shadow: 8px 8px 0px var(--green);">
+        <h4 style="color: var(--green);">1. Microlearning</h4>
+        <p><strong>The Real-Life Equivalent:</strong> YouTube Shorts & TikTok.</p>
+        <p><strong>Why it works:</strong> Ever wonder why you can watch 2 hours of TikToks but fall asleep during a 5-minute compliance module? It's about cognitive load. Microlearning delivers hyper-focused, bite-sized bursts (2-5 mins) that teach exactly <em>one</em> thing. It respects the brain's limits.</p>
+        <p style="margin-top: auto; font-size: 14px; border-left: 4px solid var(--green); padding-left: 12px;"><strong>Corporate use:</strong> A 3-minute infographic pushed to Slack every Tuesday on a new product feature.</p>
+      </div>
+
+      <!-- Strategy 2 -->
+      <div class="card" style="box-shadow: 8px 8px 0px var(--gold);">
+        <h4 style="color: var(--gold);">2. Scenario-Based Learning</h4>
+        <p><strong>The Real-Life Equivalent:</strong> A Flight Simulator.</p>
+        <p><strong>Why it works:</strong> You wouldn't let a pilot fly a 747 after just reading a manual. Scenario-learning drops the user into a messy, realistic storyline where they have to make tough choices and face consequences safely.</p>
+        <p style="margin-top: auto; font-size: 14px; border-left: 4px solid var(--gold); padding-left: 12px;"><strong>Corporate use:</strong> A branching module where an agent must calm down an angry client. Choose the wrong dialogue? The client hangs up.</p>
+      </div>
+      
+      <!-- Strategy 3 -->
+      <div class="card" style="grid-column: 1 / -1; box-shadow: 8px 8px 0px var(--red);">
+        <h4 style="color: var(--red);">3. Gamification</h4>
+        <p><strong>The Real-Life Equivalent:</strong> The Duolingo Streak or Apple Watch Rings.</p>
+        <p><strong>Why it works:</strong> If they know <em>how</em> to do a task, but just don't <em>want</em> to do it (an Attitude gap), you hack their dopamine. Points, leaderboards, and immediate feedback turn boring tasks into addictive status competitions.</p>
+        <p style="margin-top: 16px; font-size: 14px; border-left: 4px solid var(--red); padding-left: 12px;"><strong>Corporate use:</strong> Giving sales reps "Data Points" and badges for keeping their CRM notes perfectly updated.</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn prev" onclick="switchTab('t2')">&larr; Back</button>
+      <button class="nav-btn" onclick="switchTab('t4')">Next: Practice Flashcards &rarr;</button>
+    </div>
+  </section>
+
+  <!-- TAB 4: FLASHCARDS -->
+  <section id="t4" class="tab-content">
+    <h2>Practice Zone</h2>
+    <p class="lead">Let's lock in what we just covered. Read the business problem on the front of the card, guess the best strategy, then click to flip the card and check your answer.</p>
+
+    <div class="flashcard-grid">
+      <!-- Card 1 -->
+      <div class="flashcard-container" onclick="flipCard(this)">
+        <div class="flashcard">
+          <div class="flashcard-front">
+            <h3>Problem 1</h3>
+            <p style="margin-top: 24px; font-size: 16px; color: var(--text); font-weight: 500; text-transform: none;">Employees keep forgetting the steps to reset the office router, causing IT tickets to spike.</p>
+            <p>(Click to flip)</p>
+          </div>
+          <div class="flashcard-back">
+            <h4>Microlearning</h4>
+            <p>They don't need a massive course. A 1-page PDF job-aid taped next to the router solves this instantly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="flashcard-container" onclick="flipCard(this)">
+        <div class="flashcard">
+          <div class="flashcard-front">
+            <h3>Problem 2</h3>
+            <p style="margin-top: 24px; font-size: 16px; color: var(--text); font-weight: 500; text-transform: none;">New managers know the HR rules, but they freeze up and panic when they actually have to fire an employee.</p>
+            <p>(Click to flip)</p>
+          </div>
+          <div class="flashcard-back">
+            <h4 style="color: var(--bg);">Scenario-Based</h4>
+            <p style="color: var(--bg);">This is a skill gap under pressure. They need a safe simulator (roleplay) to practice the conversation before doing it for real.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="flashcard-container" onclick="flipCard(this)">
+        <div class="flashcard">
+          <div class="flashcard-front">
+            <h3>Problem 3</h3>
+            <p style="margin-top: 24px; font-size: 16px; color: var(--text); font-weight: 500; text-transform: none;">Warehouse staff know they should wear safety goggles, but they usually "forget" because it's inconvenient.</p>
+            <p>(Click to flip)</p>
+          </div>
+          <div class="flashcard-back">
+            <h4 style="color: var(--bg);">Gamification</h4>
+            <p style="color: var(--bg);">An attitude gap. Create a "Days Without Incidents" leaderboard between shifts to build competitive peer accountability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn prev" onclick="switchTab('t3')">&larr; Back</button>
+      <button class="nav-btn" onclick="switchTab('t5')">Next: Assessments &rarr;</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: ASSESSMENTS -->
+  <section id="t5" class="tab-content">
+    <h2>Assessments: Formative vs. Summative</h2>
+    <p class="lead">If you cannot prove the training worked, did it even happen? You must specify exactly how you will measure success.</p>
+
+    <p>There are two primary types of assessments. To use a deadpan culinary analogy: <strong>One is checking the soup while you cook it; the other is tasting the soup when it's served to the food critics.</strong></p>
+
+    <div class="grid-2">
+      <div class="card" style="box-shadow: 8px 8px 0px var(--cyan);">
+        <h4 style="color: var(--cyan); border-bottom-color: var(--cyan);">Formative Assessment</h4>
+        <p><strong>The Vibe:</strong> Checking the pulse <em>during</em> the learning journey. It helps the learner realize what they are missing before it's too late.</p>
+        <p><strong>The Stakes:</strong> Very low. Safe to fail. No official grades.</p>
+        <div style="background: var(--bg); padding: 16px; border: 3px solid var(--border); border-left: 6px solid var(--cyan); margin-top: auto;">
+          <p style="font-size: 14px; margin-bottom: 0;"><strong>Example:</strong> A quick drag-and-drop game in the middle of a module. If they get it wrong, they just try again!</p>
+        </div>
+      </div>
+
+      <div class="card" style="box-shadow: 8px 8px 0px var(--red);">
+        <h4 style="color: var(--red); border-bottom-color: var(--red);">Summative Assessment</h4>
+        <p><strong>The Vibe:</strong> The autopsy. Evaluating learning <em>at the very end</em> of the unit to see if they hit the ultimate objective.</p>
+        <p><strong>The Stakes:</strong> High. Formal grading. Pass or fail.</p>
+        <div style="background: var(--bg); padding: 16px; border: 3px solid var(--border); border-left: 6px solid var(--red); margin-top: auto;">
+          <p style="font-size: 14px; margin-bottom: 0;"><strong>Example:</strong> The final certification exam where an underwriter must correctly calculate a complex premium to pass the course.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box">
+      <p style="margin-bottom: 0; font-size: 18px; font-weight: 500;"><strong>The Rule of Proof:</strong> If your Objective says: <em>"Learners will Analyze fraudulent claims,"</em> your Summative Assessment <strong>cannot</strong> be a multiple choice quiz asking them to define the word 'fraud'. The test format must match the verb perfectly!</p>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn prev" onclick="switchTab('t4')">&larr; Back</button>
+      <button class="nav-btn" onclick="switchTab('t6')">Next: The Gauntlet &rarr;</button>
+    </div>
+  </section>
+
+  <!-- TAB 6: CASE STUDY -->
+  <section id="t6" class="tab-content">
+    <h2>The Insurtech Gauntlet</h2>
+    <p class="lead">This is it. The final boss. Let's see if you can spot the trap in this real-world scenario.</p>
+
+    <div class="card" style="box-shadow: 10px 10px 0px var(--purple); border-color: var(--purple); margin-top: 0;">
+      <h3 style="color: var(--purple); font-size: 32px; font-weight: 800; margin-bottom: 16px;">Case Study: Project "Aegis"</h3>
+      <p style="font-size: 16px; margin-bottom: 16px;"><strong>The Situation:</strong> Aegis AI Insurance rolled out a brilliant AI tool that automatically flags life insurance claims as "High Risk." But the human Claims Adjusters are ignoring the AI flags because they don't trust the machine. It's costing millions in bad payouts.</p>
+      <p style="font-size: 16px; margin-bottom: 32px;"><strong>The Diagnosis:</strong> A Skill and Attitude gap. They need to practice using the AI output, and they need to see that the AI actually works to build trust.</p>
+      
+      <div style="background: var(--bg); padding: 24px; border: 3px solid var(--border); margin-bottom: 32px;">
+        <h4 style="font-size: 18px; color: var(--gold); margin-bottom: 16px;">A junior designer hands you this Design Document snippet to approve:</h4>
+        <ul style="list-style: none; font-size: 15px; margin-bottom: 0;">
+          <li style="margin-bottom: 12px;"><strong>Terminal Objective:</strong> Adjusters will <em>analyze</em> AI-flagged claims and accurately <em>defend</em> their decision to approve/deny.</li>
+          <li style="margin-bottom: 12px;"><strong>Mode:</strong> Blended (Async pre-work + Sync live sessions).</li>
+          <li style="margin-bottom: 12px;"><strong>Strategy:</strong> Scenario-Based Learning. They will review 5 controversial claims and debate the AI's judgment in breakout rooms.</li>
+          <li><strong>Summative Assessment:</strong> A final 20-question True/False quiz on the history of Artificial Intelligence.</li>
+        </ul>
+      </div>
+
+      <div class="quiz-box" style="margin: 0; box-shadow: none;">
+        <div class="quiz-q" style="margin-bottom: 0;">
+          <p>You are the expert Performance Consultant now. What is the catastrophic failure in the proposed Design Document above?</p>
+          <div class="quiz-opts">
+            <button class="q-btn" onclick="checkAnswer(this, false, 'No, Scenario-Based learning is excellent here! Letting them debate the AI builds trust (fixes attitude) and builds skill.')">A. The Strategy (Scenario-Based) is wrong for an Attitude gap.</button>
+            <button class="q-btn" onclick="checkAnswer(this, true, 'YES! The Assessment is completely misaligned. The Objective requires them to Analyze and Defend. A True/False quiz only tests Memory. This assessment proves absolutely nothing about their ability to do the job. You would reject this document immediately. Brilliant work.')">B. The Summative Assessment is completely misaligned with the Terminal Objective.</button>
+          </div>
+          <div class="q-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-actions" style="justify-content: flex-start;">
+      <button class="nav-btn prev" onclick="switchTab('t5')">&larr; Back to Assessments</button>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+// Tab Switching Logic
+function switchTab(tabId) {
+  // Update Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('active');
+  });
+  const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.getAttribute('onclick').includes(tabId));
+  if (activeBtn) activeBtn.classList.add('active');
+
+  // Update Content Panes
+  document.querySelectorAll('.tab-content').forEach(pane => {
+    pane.classList.remove('active');
+  });
+  document.getElementById(tabId).classList.add('active');
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Flashcard Flip Logic
+function flipCard(cardContainer) {
+  const card = cardContainer.querySelector('.flashcard');
+  card.classList.toggle('flipped');
+}
+
+// Quiz Logic
+function checkAnswer(btn, isCorrect, feedbackText) {
+  const container = btn.closest('.quiz-q');
+  const feedback = container.querySelector('.q-feedback');
+  const allBtns = container.querySelectorAll('.q-btn');
+  
+  allBtns.forEach(b => {
+    b.style.borderColor = 'var(--border)';
+    b.style.background = 'var(--bg)';
+    b.style.color = 'var(--text)';
+    b.style.transform = 'translate(0px, 0px)';
+    b.style.boxShadow = 'none';
+  });
+
+  if (isCorrect) {
+    btn.style.borderColor = 'var(--border)';
+    btn.style.background = 'var(--green)';
+    btn.style.color = 'var(--bg)';
+    btn.style.transform = 'translate(-2px, -2px)';
+    btn.style.boxShadow = '4px 4px 0px var(--border)';
+    feedback.className = 'q-feedback correct';
+    feedback.innerHTML = `<strong>Accurate!</strong> ${feedbackText}`;
+  } else {
+    btn.style.borderColor = 'var(--border)';
+    btn.style.background = 'var(--red)';
+    btn.style.color = 'var(--bg)';
+    btn.style.transform = 'translate(-2px, -2px)';
+    btn.style.boxShadow = '4px 4px 0px var(--border)';
+    feedback.className = 'q-feedback incorrect';
+    feedback.innerHTML = `<strong>Review your logic.</strong> ${feedbackText}`;
+  }
+}
+</script>
+</body>
+</html>
